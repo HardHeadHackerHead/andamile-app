@@ -33,7 +33,7 @@
     const first = next.find((e) => e.start * 1000 > Date.now() + off); if (race && first) { const clock = $('.race-clock', race), two = (n) => String(n).padStart(2, '0'); $('.race-name', race).textContent = first.title; $('.race-when', race).textContent = when(first.start);
       const show = () => { const s = Math.max(0, Math.round((first.start * 1000 - Date.now() - off) / 1000)), days = Math.floor(s / 86400); clock.replaceChildren(...(days ? [String(days), make('small', days === 1 ? 'day' : 'days')] : []), `${two(Math.floor(s / 3600) % 24)}:${two(Math.floor(s / 60) % 60)}:${two(s % 60)}`); }; show(); setInterval(() => document.hidden || show(), 1000); race.hidden = false; }
     if (!events) return; const ul = make('ul', '', { className: 'coming' });
-    for (const e of next) { const li = make('li', ''); li.append(make('h3', e.title), make('p', e.state === 'running' ? 'Running now' : when(e.start)), make('p', e.joined === 1 ? 'One person has joined.' : e.joined > 1 ? `${e.joined} people have joined.` : 'Nobody has joined yet.', { className: 'soft' })); ul.append(li); }
+    for (const e of next) { const li = make('li', ''); li.append(make('h3', e.title), make('p', e.state === 'running' ? 'Running now' : when(e.start)), make('p', e.joined === 1 ? 'One person has joined.' : e.joined > 1 ? `${e.joined} people have joined.` : '', { className: 'soft' })); ul.append(li); }
     events.replaceChildren(ul, make('p', 'Times are shown in your own time zone. You join in the game.', { className: 'quiet' }));
   });
 

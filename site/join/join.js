@@ -1,4 +1,4 @@
-/* The page behind an invitation. The code stands after # in the address, so GitHub never sees it; only our own server is asked, once, and nothing is stored.
+/* The page behind an invitation. The code stands after # in the address, so whoever hosts the website never sees it; only our own server is asked, once, and nothing is stored.
    Without an answer the page stays as it is: what this is, and the way to the download. */
 (() => {
   const $ = (q) => document.querySelector(q), { server } = document.body.dataset, make = (tag, text = '', more = {}) => Object.assign(document.createElement(tag), { textContent: text }, more);

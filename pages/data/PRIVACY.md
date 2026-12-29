@@ -9,6 +9,7 @@ You can run without an account and without the internet. Then your runs, your he
 - What you chose here: who runs with you, whether others may run beside your recorded runs, and your age group if you gave it.
 - Finished runs, if you said yes: the route, the start, the time, the distance, how far you were every few seconds, and whether a treadmill or a sensor measured it.
 - Events and groups you joined, your invitations, your credits and your gear.
+- Invitations you made, until they end, and the thank-yous you sent or got, for about two weeks.
 - Your crew and what your runs did for its journey. If you share your runs with your friends' news: your runs and badges there, for two weeks, and the answers you gave to others.
 - A thank-you you sent to somebody after a run, for two weeks.
 - The places where you are signed in, such as "Game on Windows" or the website, and when each was last used.
@@ -24,6 +25,7 @@ You can run without an account and without the internet. Then your runs, your he
 
 - While you run: your name, your runner, where on the route you are and how fast, but only the people you chose. It is never written down. The server remembers for a few hours who ran near whom, so that you can say thanks afterwards, and then forgets it.
 - On leaderboards and in event results: your name, your runner, your time and the day.
+- In a postcard that somebody else saves, your name stands only if you allowed it in the settings. Without that your runner may be in the picture, without a name.
 - In a group or a crew: the people in it see your name and your runner, whatever you chose above.
 - Your runner has the height and build you gave it, so that others can see it. The game never shows them as numbers. Your runner does not have to look like you.
 
