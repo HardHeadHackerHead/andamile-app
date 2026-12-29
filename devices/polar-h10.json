@@ -1,0 +1,31 @@
+{
+  "$schema": "./schema.json",
+  "schema": 1,
+  "id": "polar-h10",
+  "version": 1,
+  "kind": "strap",
+  "maker": "Polar",
+  "model": "H10",
+  "step": "heard",
+  "match": {
+    "names": [
+      "Polar H10"
+    ],
+    "services": [
+      "180d"
+    ]
+  },
+  "reads": {
+    "speaks": "heart"
+  },
+  "sources": [
+    {
+      "title": "polar-python finds it by this name",
+      "url": "https://github.com/zhelearn/polar-python"
+    },
+    {
+      "title": "Heart Rate Service, Bluetooth SIG",
+      "url": "https://www.bluetooth.com/specifications/specs/heart-rate-service-1-0/"
+    }
+  ]
+}

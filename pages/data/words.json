@@ -1,0 +1,131 @@
+{
+ "rome": {
+  "intro": "You come in from the south over the Appian Way, past the tombs, and through the city gate. Once around the Colosseum, down the Sacred Way, across the Forum, and into the Circus Maximus, where the crowd is waiting.",
+  "real": [
+   "The city is true to scale. What still stands today has its measured place, size and direction, from the map.",
+   "The way in follows the Appian Way that is still there.",
+   "The hills have the heights they have today."
+  ],
+  "imagined": [
+   "What has vanished stands where archaeologists put it. How it looked is a careful guess: colours, roofs, decoration.",
+   "The ordinary houses, the shops, the people and the animals are invented.",
+   "The statues are scans of real pieces in museums. They did not stand on these corners.",
+   "In the year 320 the ground lay lower in places than it does now."
+  ],
+  "pictures": [
+   "rome-colosseum-run",
+   "rome-appia",
+   "rome-forum",
+   "rome-circus",
+   "rome-gate"
+  ]
+ },
+ "greatwall": {
+  "intro": "Four miles along the top of the wall at Jinshanling, in the fall. It climbs, drops and climbs again, and the mountains go on to the horizon.",
+  "real": [
+   "The line of the wall comes from the map.",
+   "The mountains, near and far, come from open height data.",
+   "The stonework was built after photographs of the wall at Jinshanling."
+  ],
+  "imagined": [
+   "The towers are ours. They stand on the high points, about as close together as the real ones, but not one by one where the real ones are.",
+   "Which towers are in ruins is invented.",
+   "The steepest parts are gentler here. Where the real wall has steep stairs, ours rises at most 25 in 100, and your treadmill takes only the share of the hills that you allow.",
+   "Every tree and bush was placed by the game."
+  ],
+  "pictures": [
+   "greatwall-run",
+   "greatwall-climb",
+   "greatwall-ruin"
+  ]
+ },
+ "flatwoods": {
+  "intro": "Pines, palmetto and dark cypress water north-east of Tampa. The paved loop is seven miles. A sandy trail runs between the swamps.",
+  "real": [
+   "The trails come from the map, the ground from the land heights of the U.S. Geological Survey.",
+   "Swamps, creeks, bridges, shelters and signs stand where the map has them.",
+   "The plants are the kinds that grow there."
+  ],
+  "imagined": [
+   "No single tree is a copy of a real one.",
+   "What the shelters, well houses and bridges look like is our own design.",
+   "The other people, the birds and the rabbits are invented."
+  ],
+  "pictures": [
+   "flatwoods-run",
+   "flatwoods-mist",
+   "flatwoods-swamp",
+   "flatwoods-prairie",
+   "flatwoods-trail"
+  ]
+ },
+ "rogers": {
+  "intro": "Two miles on a sandy trail around a quiet lake in Odessa, Florida: mossy oaks, tall grass, lily pads and old posts in the water.",
+  "real": [
+   "The trail and the shores come from the map, the ground from measured land heights.",
+   "Where the woods are thick and where they open up follows the real trail."
+  ],
+  "imagined": [
+   "No single tree is a copy of a real one.",
+   "The canoes, the people and the animals are placed by us."
+  ],
+  "pictures": [
+   "rogers-canoes",
+   "rogers-hammock",
+   "rogers-lilies",
+   "rogers-cypress",
+   "rogers-dusk"
+  ]
+ },
+ "bayshore": {
+  "intro": "The long sidewalk along the bay in Tampa. White balustrade on one side, old houses and palms on the other, and downtown a little closer every minute.",
+  "real": [
+   "The boulevard, the seawall, the streets and the outlines of the buildings come from the map.",
+   "The shapes of many roofs were read from aerial pictures."
+  ],
+  "imagined": [
+   "The fronts of most houses are ours: windows, doors and colours.",
+   "The skyline is simplified.",
+   "The cars, the boats and the people are invented."
+  ],
+  "pictures": [
+   "bayshore-run",
+   "bayshore-downtown",
+   "bayshore-homes",
+   "bayshore-bend",
+   "bayshore-dusk"
+  ]
+ },
+ "campbell": {
+  "intro": "Nine and a half miles across Old Tampa Bay, from the beach in Tampa to Clearwater. Nearly flat, wide open, with one long bridge in the middle.",
+  "real": [
+   "The trail, the road and the shape of the causeway come from the map.",
+   "The buildings at both ends have their real outlines."
+  ],
+  "imagined": [
+   "The bridge has its real place, but its details are ours.",
+   "Rocks, palms, boats and cars are placed by the game."
+  ],
+  "pictures": [
+   "campbell-top",
+   "campbell-above",
+   "campbell-rocks",
+   "campbell-beach",
+   "campbell-bridge"
+  ]
+ },
+ "forest": {
+  "intro": "A mountain forest with a lake, streams and waterfalls. Good for a first run: the shortest loop is one mile.",
+  "real": [
+   "Nothing. This forest does not exist."
+  ],
+  "imagined": [
+   "All of it."
+  ],
+  "pictures": [
+   "forest-pines",
+   "forest-bridge",
+   "forest-lake"
+  ]
+ }
+}

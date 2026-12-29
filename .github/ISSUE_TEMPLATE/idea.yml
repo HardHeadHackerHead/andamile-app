@@ -1,0 +1,8 @@
+name: An idea
+description: A place to run in, or something that would make running better.
+labels: [idea]
+body:
+  - type: textarea
+    id: what
+    attributes: {label: "What is your idea?"}
+    validations: {required: true}

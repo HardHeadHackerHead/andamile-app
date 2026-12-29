@@ -1,0 +1,33 @@
+name: I own a treadmill, a strap or a sensor
+description: Tell us which one, so that it gets on the list.
+title: "Device: "
+labels: [device]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. This page is public: please leave out serial numbers, addresses and anything private.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it?
+      options: [Treadmill, Heart rate strap or watch, Foot pod or belt sensor]
+    validations: {required: true}
+  - type: input
+    id: maker
+    attributes: {label: "Maker", placeholder: "Horizon"}
+    validations: {required: true}
+  - type: input
+    id: model
+    attributes: {label: "Model", description: "It is often on a plate near the power switch.", placeholder: "T202-6"}
+    validations: {required: true}
+  - type: input
+    id: apps
+    attributes: {label: "Does it already work with an app? Which one?", description: "Leave empty if you do not know."}
+  - type: dropdown
+    id: help
+    attributes:
+      label: Would you help when the first test version is here?
+      description: You would set a few speeds with the treadmill's own buttons while the game only listens. About three minutes.
+      options: ["Yes", "Maybe", "No"]
+    validations: {required: true}

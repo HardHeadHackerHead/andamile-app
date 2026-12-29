@@ -1,0 +1,31 @@
+{
+  "$schema": "./schema.json",
+  "schema": 1,
+  "id": "zwift-runpod",
+  "version": 1,
+  "kind": "sensor",
+  "maker": "Zwift",
+  "model": "RunPod",
+  "step": "heard",
+  "match": {
+    "names": [
+      "ZWIFT RUNPOD"
+    ],
+    "services": [
+      "1814"
+    ]
+  },
+  "reads": {
+    "speaks": "rsc"
+  },
+  "sources": [
+    {
+      "title": "QDomyos-Zwift, list of Bluetooth names (facts only, no code used)",
+      "url": "https://github.com/cagnulein/qdomyos-zwift/blob/master/src/devices/bluetooth.cpp"
+    },
+    {
+      "title": "Running Speed and Cadence Service, Bluetooth SIG",
+      "url": "https://www.bluetooth.com/specifications/specs/running-speed-and-cadence-service-1-0/"
+    }
+  ]
+}

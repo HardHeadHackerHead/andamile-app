@@ -1,0 +1,31 @@
+{
+  "$schema": "./schema.json",
+  "schema": 1,
+  "id": "xiaomi-mi-band-4-7",
+  "version": 1,
+  "kind": "strap",
+  "maker": "Xiaomi",
+  "model": "Mi Band 4 to 7",
+  "step": "heard",
+  "match": {
+    "company": 343
+  },
+  "reads": {
+    "speaks": "advert",
+    "fields": [
+      {
+        "what": "heart",
+        "at": 3,
+        "bytes": 1,
+        "unit": "bpm"
+      }
+    ]
+  },
+  "note": "Sends heart rate to everybody around while its heart rate broadcast is switched on. No connection needed.",
+  "sources": [
+    {
+      "title": "miband-heart-rate, tag miband-4-to-7",
+      "url": "https://github.com/Tnze/miband-heart-rate/tree/miband-4-to-7"
+    }
+  ]
+}

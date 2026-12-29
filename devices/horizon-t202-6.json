@@ -1,0 +1,30 @@
+{
+  "$schema": "./schema.json",
+  "schema": 1,
+  "id": "horizon-t202-6",
+  "version": 1,
+  "kind": "treadmill",
+  "maker": "Horizon",
+  "model": "T202-6",
+  "step": "reads",
+  "match": {
+    "names": [
+      "JFTMT202-6"
+    ]
+  },
+  "reads": {
+    "speaks": "own"
+  },
+  "quirks": [
+    "quiet-at-rest"
+  ],
+  "recordings": [
+    "horizon-t202-6-own-run.json"
+  ],
+  "note": "Handled by its own code and a special USB adapter. This description never gives control. In the recording the speeds were set by the app, not typed from the screen.",
+  "sources": [
+    {
+      "title": "Measured on the project owner's own machine"
+    }
+  ]
+}

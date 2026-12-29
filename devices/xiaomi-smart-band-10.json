@@ -1,0 +1,32 @@
+{
+  "$schema": "./schema.json",
+  "schema": 1,
+  "id": "xiaomi-smart-band-10",
+  "version": 1,
+  "kind": "strap",
+  "maker": "Xiaomi",
+  "model": "Smart Band 10",
+  "step": "heard",
+  "match": {
+    "names": [
+      "Xiaomi Smart Band 10"
+    ],
+    "services": [
+      "180d"
+    ]
+  },
+  "reads": {
+    "speaks": "heart"
+  },
+  "note": "Heart rate broadcast must be switched on in the band first. The Bluetooth name is taken from the product name. Nobody has checked it yet.",
+  "sources": [
+    {
+      "title": "miband-heart-rate",
+      "url": "https://github.com/Tnze/miband-heart-rate"
+    },
+    {
+      "title": "Heart Rate Service, Bluetooth SIG",
+      "url": "https://www.bluetooth.com/specifications/specs/heart-rate-service-1-0/"
+    }
+  ]
+}

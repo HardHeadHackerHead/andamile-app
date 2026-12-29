@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "One treadmill, strap or sensor, described for Trailhead. Data only: nothing in here is ever run.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "id", "version", "kind", "maker", "model", "step", "match", "reads", "sources"],
+  "properties": {
+    "$schema": {"type": "string", "maxLength": 200},
+    "schema": {"enum": [1]},
+    "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "minLength": 3, "maxLength": 40},
+    "version": {"type": "integer", "minimum": 1, "maximum": 1000000, "description": "Goes up with every change."},
+    "kind": {"enum": ["treadmill", "strap", "sensor"], "description": "Watches that send heart rate are straps."},
+    "maker": {"type": "string", "minLength": 1, "maxLength": 40},
+    "model": {"type": "string", "minLength": 1, "maxLength": 60},
+    "step": {"enum": ["heard", "reads", "testing", "works", "withdrawn"], "description": "Only the owner of the project moves a device up."},
+    "match": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "description": "How to recognise it. Everything given must be true; of `names` one is enough.",
+      "properties": {
+        "names": {"type": "array", "minItems": 1, "maxItems": 12, "items": {"type": "string", "minLength": 2, "maxLength": 30}, "description": "What the Bluetooth name begins with. Capitals do not matter."},
+        "length": {"type": "integer", "minimum": 2, "maximum": 30, "description": "The whole length of the Bluetooth name."},
+        "services": {"type": "array", "minItems": 1, "maxItems": 4, "items": {"type": "string", "maxLength": 36, "pattern": "^([0-9a-f]{4}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$"}},
+        "company": {"type": "integer", "minimum": 0, "maximum": 65535, "description": "Company number in the maker data it sends out."}
+      }
+    },
+    "reads": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["speaks"],
+      "properties": {
+        "speaks": {"enum": ["ftms", "rsc", "heart", "advert", "ant", "layout", "own"], "description": "ftms: Fitness Machine treadmill data. rsc: Running Speed and Cadence. heart: heart rate service. advert: heart rate in advertisements. ant: ANT+. layout: described below. own: handled by its own code in the app."},
+        "ant": {"enum": ["heart", "stride", "fitness"]},
+        "service": {"type": "string", "maxLength": 36, "pattern": "^([0-9a-f]{4}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$"},
+        "characteristic": {"type": "string", "maxLength": 36, "pattern": "^([0-9a-f]{4}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$"},
+        "begins": {"type": "string", "maxLength": 16, "pattern": "^([0-9a-f]{2}){1,8}$", "description": "Only messages that begin with these bytes."},
+        "size": {"type": "integer", "minimum": 1, "maximum": 244, "description": "Only messages of exactly this many bytes."},
+        "fields": {
+          "type": "array", "minItems": 1, "maxItems": 5,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["what", "at", "bytes", "unit"],
+            "properties": {
+              "what": {"enum": ["speed", "incline", "distance", "heart", "cadence"]},
+              "at": {"type": "integer", "minimum": 0, "maximum": 243, "description": "Position of the first byte, counted from 0. In advertisements: after the company number."},
+              "bytes": {"type": "integer", "minimum": 1, "maximum": 4},
+              "signed": {"type": "boolean"},
+              "order": {"enum": ["little", "big"]},
+              "scale": {"type": "number", "minimum": 0.00001, "maximum": 1000, "description": "The number in the message times this gives the unit."},
+              "unit": {"enum": ["km/h", "mph", "m/s", "%", "m", "km", "mi", "bpm", "steps/min", "strides/min"]}
+            }
+          }
+        }
+      }
+    },
+    "control": {"enum": ["ftms", "commands"], "description": "ftms: the standard. commands: as described below. Leave it out if the machine only reads."},
+    "abilities": {"type": "array", "minItems": 1, "maxItems": 5, "items": {"enum": ["stop", "start", "speed", "incline", "pause"]}, "description": "What the machine lets an app do. The guided setup only offers these."},
+    "proven": {"type": "array", "minItems": 1, "maxItems": 5, "items": {"enum": ["stop", "start", "speed", "incline", "pause"]}, "description": "At step works: what enough owners have tested. The rest stays with the machine's own buttons."},
+    "commands": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["service", "characteristic", "stop", "start", "speed"],
+      "description": "The language of a treadmill that does not speak the standard. For the person's own computer; in the public list only at step works. Our code builds and sends the messages, slowly and within the limits.",
+      "properties": {
+        "service": {"type": "string", "maxLength": 36, "pattern": "^([0-9a-f]{4}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$"},
+        "characteristic": {"type": "string", "maxLength": 36, "pattern": "^([0-9a-f]{4}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$", "description": "Everything is sent to this one and to no other."},
+        "stop": {"type": "object", "additionalProperties": false, "required": ["message"], "properties": {
+          "message": {"type": "string", "maxLength": 64, "pattern": "^([0-9a-f]{2}){1,32}$"},
+          "put": {"type": "array", "minItems": 1, "maxItems": 2, "items": {"type": "object", "additionalProperties": false, "required": ["what", "at", "bytes", "unit", "low", "high"], "properties": {
+            "what": {"enum": ["speed", "incline"]}, "at": {"type": "integer", "minimum": 0, "maximum": 31}, "bytes": {"type": "integer", "minimum": 1, "maximum": 2},
+            "signed": {"type": "boolean"}, "order": {"enum": ["little", "big"]}, "scale": {"type": "number", "minimum": 0.001, "maximum": 10},
+            "unit": {"enum": ["km/h", "mph", "%"]}, "low": {"type": "number", "minimum": -10, "maximum": 30}, "high": {"type": "number", "minimum": 0, "maximum": 30}}}},
+          "checksum": {"type": "object", "additionalProperties": false, "required": ["kind", "from", "to", "at"], "properties": {
+            "kind": {"enum": ["sum", "xor", "twos", "crc16-modbus", "crc16-xmodem", "crc16-ccitt"]}, "from": {"type": "integer", "minimum": 0, "maximum": 31},
+            "to": {"type": "integer", "minimum": 0, "maximum": 31, "description": "The last byte that counts."}, "at": {"type": "integer", "minimum": 0, "maximum": 31}, "order": {"enum": ["little", "big"]}}}}},
+        "start": {"type": "object", "additionalProperties": false, "required": ["message"], "properties": {
+          "message": {"type": "string", "maxLength": 64, "pattern": "^([0-9a-f]{2}){1,32}$"},
+          "put": {"type": "array", "minItems": 1, "maxItems": 2, "items": {"type": "object", "additionalProperties": false, "required": ["what", "at", "bytes", "unit", "low", "high"], "properties": {
+            "what": {"enum": ["speed", "incline"]}, "at": {"type": "integer", "minimum": 0, "maximum": 31}, "bytes": {"type": "integer", "minimum": 1, "maximum": 2},
+            "signed": {"type": "boolean"}, "order": {"enum": ["little", "big"]}, "scale": {"type": "number", "minimum": 0.001, "maximum": 10},
+            "unit": {"enum": ["km/h", "mph", "%"]}, "low": {"type": "number", "minimum": -10, "maximum": 30}, "high": {"type": "number", "minimum": 0, "maximum": 30}}}},
+          "checksum": {"type": "object", "additionalProperties": false, "required": ["kind", "from", "to", "at"], "properties": {
+            "kind": {"enum": ["sum", "xor", "twos", "crc16-modbus", "crc16-xmodem", "crc16-ccitt"]}, "from": {"type": "integer", "minimum": 0, "maximum": 31},
+            "to": {"type": "integer", "minimum": 0, "maximum": 31, "description": "The last byte that counts."}, "at": {"type": "integer", "minimum": 0, "maximum": 31}, "order": {"enum": ["little", "big"]}}}}},
+        "speed": {"type": "object", "additionalProperties": false, "required": ["message"], "properties": {
+          "message": {"type": "string", "maxLength": 64, "pattern": "^([0-9a-f]{2}){1,32}$"},
+          "put": {"type": "array", "minItems": 1, "maxItems": 2, "items": {"type": "object", "additionalProperties": false, "required": ["what", "at", "bytes", "unit", "low", "high"], "properties": {
+            "what": {"enum": ["speed", "incline"]}, "at": {"type": "integer", "minimum": 0, "maximum": 31}, "bytes": {"type": "integer", "minimum": 1, "maximum": 2},
+            "signed": {"type": "boolean"}, "order": {"enum": ["little", "big"]}, "scale": {"type": "number", "minimum": 0.001, "maximum": 10},
+            "unit": {"enum": ["km/h", "mph", "%"]}, "low": {"type": "number", "minimum": -10, "maximum": 30}, "high": {"type": "number", "minimum": 0, "maximum": 30}}}},
+          "checksum": {"type": "object", "additionalProperties": false, "required": ["kind", "from", "to", "at"], "properties": {
+            "kind": {"enum": ["sum", "xor", "twos", "crc16-modbus", "crc16-xmodem", "crc16-ccitt"]}, "from": {"type": "integer", "minimum": 0, "maximum": 31},
+            "to": {"type": "integer", "minimum": 0, "maximum": 31, "description": "The last byte that counts."}, "at": {"type": "integer", "minimum": 0, "maximum": 31}, "order": {"enum": ["little", "big"]}}}}},
+        "incline": {"type": "object", "additionalProperties": false, "required": ["message"], "properties": {
+          "message": {"type": "string", "maxLength": 64, "pattern": "^([0-9a-f]{2}){1,32}$"},
+          "put": {"type": "array", "minItems": 1, "maxItems": 2, "items": {"type": "object", "additionalProperties": false, "required": ["what", "at", "bytes", "unit", "low", "high"], "properties": {
+            "what": {"enum": ["speed", "incline"]}, "at": {"type": "integer", "minimum": 0, "maximum": 31}, "bytes": {"type": "integer", "minimum": 1, "maximum": 2},
+            "signed": {"type": "boolean"}, "order": {"enum": ["little", "big"]}, "scale": {"type": "number", "minimum": 0.001, "maximum": 10},
+            "unit": {"enum": ["km/h", "mph", "%"]}, "low": {"type": "number", "minimum": -10, "maximum": 30}, "high": {"type": "number", "minimum": 0, "maximum": 30}}}},
+          "checksum": {"type": "object", "additionalProperties": false, "required": ["kind", "from", "to", "at"], "properties": {
+            "kind": {"enum": ["sum", "xor", "twos", "crc16-modbus", "crc16-xmodem", "crc16-ccitt"]}, "from": {"type": "integer", "minimum": 0, "maximum": 31},
+            "to": {"type": "integer", "minimum": 0, "maximum": 31, "description": "The last byte that counts."}, "at": {"type": "integer", "minimum": 0, "maximum": 31}, "order": {"enum": ["little", "big"]}}}}},
+        "pause": {"type": "object", "additionalProperties": false, "required": ["message"], "properties": {
+          "message": {"type": "string", "maxLength": 64, "pattern": "^([0-9a-f]{2}){1,32}$"},
+          "put": {"type": "array", "minItems": 1, "maxItems": 2, "items": {"type": "object", "additionalProperties": false, "required": ["what", "at", "bytes", "unit", "low", "high"], "properties": {
+            "what": {"enum": ["speed", "incline"]}, "at": {"type": "integer", "minimum": 0, "maximum": 31}, "bytes": {"type": "integer", "minimum": 1, "maximum": 2},
+            "signed": {"type": "boolean"}, "order": {"enum": ["little", "big"]}, "scale": {"type": "number", "minimum": 0.001, "maximum": 10},
+            "unit": {"enum": ["km/h", "mph", "%"]}, "low": {"type": "number", "minimum": -10, "maximum": 30}, "high": {"type": "number", "minimum": 0, "maximum": 30}}}},
+          "checksum": {"type": "object", "additionalProperties": false, "required": ["kind", "from", "to", "at"], "properties": {
+            "kind": {"enum": ["sum", "xor", "twos", "crc16-modbus", "crc16-xmodem", "crc16-ccitt"]}, "from": {"type": "integer", "minimum": 0, "maximum": 31},
+            "to": {"type": "integer", "minimum": 0, "maximum": 31, "description": "The last byte that counts."}, "at": {"type": "integer", "minimum": 0, "maximum": 31}, "order": {"enum": ["little", "big"]}}}}},
+        "alive": {"type": "object", "additionalProperties": false, "required": ["message"], "properties": {
+          "message": {"type": "string", "maxLength": 64, "pattern": "^([0-9a-f]{2}){1,32}$"},
+          "put": {"type": "array", "minItems": 1, "maxItems": 2, "items": {"type": "object", "additionalProperties": false, "required": ["what", "at", "bytes", "unit", "low", "high"], "properties": {
+            "what": {"enum": ["speed", "incline"]}, "at": {"type": "integer", "minimum": 0, "maximum": 31}, "bytes": {"type": "integer", "minimum": 1, "maximum": 2},
+            "signed": {"type": "boolean"}, "order": {"enum": ["little", "big"]}, "scale": {"type": "number", "minimum": 0.001, "maximum": 10},
+            "unit": {"enum": ["km/h", "mph", "%"]}, "low": {"type": "number", "minimum": -10, "maximum": 30}, "high": {"type": "number", "minimum": 0, "maximum": 30}}}},
+          "checksum": {"type": "object", "additionalProperties": false, "required": ["kind", "from", "to", "at"], "properties": {
+            "kind": {"enum": ["sum", "xor", "twos", "crc16-modbus", "crc16-xmodem", "crc16-ccitt"]}, "from": {"type": "integer", "minimum": 0, "maximum": 31},
+            "to": {"type": "integer", "minimum": 0, "maximum": 31, "description": "The last byte that counts."}, "at": {"type": "integer", "minimum": 0, "maximum": 31}, "order": {"enum": ["little", "big"]}}}}},
+        "every": {"type": "number", "minimum": 1, "maximum": 10, "description": "Seconds between two `alive` messages."}
+      }
+    },
+    "firmware": {"type": "array", "minItems": 1, "maxItems": 20, "items": {"type": "string", "minLength": 1, "maxLength": 30}, "description": "Exactly these were tested. Control is given for no other."},
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Can only make the app more careful, never less.",
+      "properties": {
+        "max_mph": {"type": "number", "minimum": 0.5, "maximum": 12},
+        "max_incline": {"type": "number", "minimum": 0, "maximum": 12},
+        "speed_step": {"type": "number", "minimum": 0.1, "maximum": 0.5},
+        "incline_step": {"type": "number", "minimum": 0.1, "maximum": 1}
+      }
+    },
+    "quirks": {
+      "type": "array", "maxItems": 6,
+      "items": {"enum": ["quiet-at-rest", "no-incline", "no-distance", "speed-in-mph", "cadence-in-strides"]},
+      "description": "quiet-at-rest: sends nothing while the belt stands still. no-incline, no-distance: the value it sends means nothing. speed-in-mph: sends miles where the standard says kilometres. cadence-in-strides: counts one foot only."
+    },
+    "recordings": {"type": "array", "maxItems": 12, "items": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*\\.json$", "maxLength": 80}},
+    "sources": {
+      "type": "array", "minItems": 1, "maxItems": 8,
+      "items": {"type": "object", "additionalProperties": false, "required": ["title"], "properties": {
+        "title": {"type": "string", "minLength": 3, "maxLength": 160},
+        "url": {"type": "string", "pattern": "^https://[A-Za-z0-9./_~%#?=&+-]+$", "maxLength": 300}}}
+    },
+    "note": {"type": "string", "maxLength": 300},
+    "thanks": {"type": "array", "maxItems": 20, "items": {"type": "string", "minLength": 1, "maxLength": 40}}
+  }
+}

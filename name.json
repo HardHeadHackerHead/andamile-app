@@ -1,0 +1,9 @@
+{
+  "about": "The name of the game, in this one place only. Change it here, run: node public/build.mjs",
+  "name": "Trailhead",
+  "before": ["Trailhead"],
+  "working": true,
+  "repo": "HardHeadHackerHead/trailhead-app",
+  "site": "https://hardheadhackerhead.github.io/trailhead-app/",
+  "server": "https://server-production-38a51717.up.railway.app"
+}

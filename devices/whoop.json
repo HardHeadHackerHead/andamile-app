@@ -1,0 +1,32 @@
+{
+  "$schema": "./schema.json",
+  "schema": 1,
+  "id": "whoop",
+  "version": 1,
+  "kind": "strap",
+  "maker": "WHOOP",
+  "model": "4.0",
+  "step": "heard",
+  "match": {
+    "names": [
+      "WHOOP"
+    ],
+    "services": [
+      "180d"
+    ]
+  },
+  "reads": {
+    "speaks": "heart"
+  },
+  "note": "Broadcasting must be switched on in its own app first. The Bluetooth name is taken from the product name. Nobody has checked it yet.",
+  "sources": [
+    {
+      "title": "Reverse engineering WHOOP: heart rate broadcast",
+      "url": "https://www.mintlify.com/bWanShiTong/reverse-engineering-whoop-post/control/heart-rate-broadcast"
+    },
+    {
+      "title": "Heart Rate Service, Bluetooth SIG",
+      "url": "https://www.bluetooth.com/specifications/specs/heart-rate-service-1-0/"
+    }
+  ]
+}

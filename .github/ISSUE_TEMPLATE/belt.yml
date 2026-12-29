@@ -1,0 +1,27 @@
+name: The belt did something it should not
+description: Stop did not work, a limit was passed, or the belt moved by itself.
+title: "Belt: "
+labels: [safety]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Please use the treadmill's own buttons from now on, and not the game's control.** If somebody is hurt, get help first.
+        This page is public: please leave out anything private.
+  - type: textarea
+    id: what
+    attributes: {label: "What happened?", description: "What did you do, what did the belt do, and how did it end?"}
+    validations: {required: true}
+  - type: input
+    id: device
+    attributes: {label: "Which treadmill?", placeholder: "Maker and model"}
+    validations: {required: true}
+  - type: input
+    id: version
+    attributes: {label: "Which version of the game?", description: "It is in the settings."}
+  - type: dropdown
+    id: again
+    attributes:
+      label: Did it happen more than once?
+      description: Please do not try it again to find out.
+      options: ["Once", "More than once", "I do not know"]

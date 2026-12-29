@@ -1,0 +1,26 @@
+{
+  "$schema": "./schema.json",
+  "schema": 1,
+  "id": "ant-heart-rate",
+  "version": 1,
+  "kind": "strap",
+  "maker": "Any maker",
+  "model": "ANT+ heart rate strap",
+  "step": "heard",
+  "match": {
+    "names": [
+      "ANT+ 120"
+    ]
+  },
+  "reads": {
+    "speaks": "ant",
+    "ant": "heart"
+  },
+  "note": "Needs an ANT+ USB stick. The name is what our app calls this kind of device.",
+  "sources": [
+    {
+      "title": "ANT+ device profiles, thisisant.com",
+      "url": "https://www.thisisant.com/developer/ant-plus/device-profiles/"
+    }
+  ]
+}

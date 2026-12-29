@@ -1,0 +1,32 @@
+{
+  "$schema": "./schema.json",
+  "schema": 1,
+  "id": "stryd",
+  "version": 1,
+  "kind": "sensor",
+  "maker": "Stryd",
+  "model": "Foot pod",
+  "step": "heard",
+  "match": {
+    "names": [
+      "Stryd"
+    ],
+    "services": [
+      "1814"
+    ]
+  },
+  "reads": {
+    "speaks": "rsc"
+  },
+  "note": "The Bluetooth name is taken from the product name. Nobody has checked it yet.",
+  "sources": [
+    {
+      "title": "Zwift: compatible running hardware",
+      "url": "https://support.zwift.com/en_us/compatible-running-hardware-SycvahzDB"
+    },
+    {
+      "title": "Running Speed and Cadence Service, Bluetooth SIG",
+      "url": "https://www.bluetooth.com/specifications/specs/running-speed-and-cadence-service-1-0/"
+    }
+  ]
+}

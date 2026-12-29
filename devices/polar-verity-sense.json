@@ -1,0 +1,28 @@
+{
+  "$schema": "./schema.json",
+  "schema": 1,
+  "id": "polar-verity-sense",
+  "version": 1,
+  "kind": "strap",
+  "maker": "Polar",
+  "model": "Verity Sense",
+  "step": "heard",
+  "match": {
+    "names": [
+      "Polar Sense"
+    ],
+    "services": [
+      "180d"
+    ]
+  },
+  "reads": {
+    "speaks": "heart"
+  },
+  "note": "The Bluetooth name is taken from the product name. Nobody has checked it yet.",
+  "sources": [
+    {
+      "title": "Heart Rate Service, Bluetooth SIG",
+      "url": "https://www.bluetooth.com/specifications/specs/heart-rate-service-1-0/"
+    }
+  ]
+}

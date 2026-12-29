@@ -1,0 +1,36 @@
+# Builds the website and puts it on GitHub Pages: after every change, and whenever a version is published, so that the download is right even without JavaScript.
+name: Website
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published, edited, deleted, unpublished]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: website
+  cancel-in-progress: true
+jobs:
+  website:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: github-pages
+      url: ${{ steps.out.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ask for the versions
+        run: gh api "repos/$GITHUB_REPOSITORY/releases?per_page=20" > releases.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Build and check
+        run: node build.mjs
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: out
+        uses: actions/deploy-pages@v4

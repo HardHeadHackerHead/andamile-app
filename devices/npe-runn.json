@@ -1,0 +1,31 @@
+{
+  "$schema": "./schema.json",
+  "schema": 1,
+  "id": "npe-runn",
+  "version": 1,
+  "kind": "sensor",
+  "maker": "North Pole Engineering",
+  "model": "Runn",
+  "step": "heard",
+  "match": {
+    "names": [
+      "RUNN "
+    ],
+    "services": [
+      "1826"
+    ]
+  },
+  "reads": {
+    "speaks": "ftms"
+  },
+  "sources": [
+    {
+      "title": "QDomyos-Zwift, list of Bluetooth names (facts only, no code used)",
+      "url": "https://github.com/cagnulein/qdomyos-zwift/blob/master/src/devices/bluetooth.cpp"
+    },
+    {
+      "title": "DC Rainmaker: Runn sends FTMS over Bluetooth",
+      "url": "https://www.dcrainmaker.com/2020/01/npe-runn-treadmill-smart-sensor-everything-you-need-to-know.html"
+    }
+  ]
+}

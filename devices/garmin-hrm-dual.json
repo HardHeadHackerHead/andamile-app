@@ -1,0 +1,31 @@
+{
+  "$schema": "./schema.json",
+  "schema": 1,
+  "id": "garmin-hrm-dual",
+  "version": 1,
+  "kind": "strap",
+  "maker": "Garmin",
+  "model": "HRM-Dual",
+  "step": "heard",
+  "match": {
+    "names": [
+      "HRM-Dual"
+    ],
+    "services": [
+      "180d"
+    ]
+  },
+  "reads": {
+    "speaks": "heart"
+  },
+  "sources": [
+    {
+      "title": "Garmin manual: select the HRM-Dual in the list of Bluetooth devices",
+      "url": "https://www8.garmin.com/manuals/webhelp/hrm-dual/EN-US/GUID-26E43680-74CC-4CC7-946F-D5019AF632E4.html"
+    },
+    {
+      "title": "Heart Rate Service, Bluetooth SIG",
+      "url": "https://www.bluetooth.com/specifications/specs/heart-rate-service-1-0/"
+    }
+  ]
+}
