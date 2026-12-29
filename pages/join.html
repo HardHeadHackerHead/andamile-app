@@ -1,0 +1,21 @@
+<!--
+title: Run with me
+about: An invitation to walk or run together, each on your own treadmill, in a place worth seeing.
+folder: yes
+hidden: yes
+-->
+<style>
+.ask-cover{position:relative;background:var(--pine);color:var(--chalk);display:flex;align-items:flex-end;min-height:min(74vh,760px);overflow:hidden}
+.ask-cover picture,.ask-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ask-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(5 18 16/.08) 30%,rgb(5 18 16/.5) 62%,rgb(5 18 16/.9))}
+main>.ask-cover.wrap{padding-block:clamp(180px,30vh,320px) clamp(30px,4vw,56px)!important}.ask-cover>div{position:relative;z-index:1;text-shadow:0 1px 14px rgb(5 18 16/.8)}.ask-cover h1{max-width:15em}.ask-cover p{margin-top:12px}.ask-cover .when{font:600 clamp(28px,3vw,42px)/1.15 "Barlow Condensed",sans-serif;color:#ffb27a}.ask-cover .zone{font-size:18px;color:#dfe8e2;margin-top:4px}
+.ask-cover+.wrap,[data-facts][hidden]+.wrap{padding-top:clamp(36px,4vw,56px)!important}.pair .get,.ask-code+p{margin-top:20px}.pair .get+p{margin-top:12px}
+.ask-facts{display:flex;flex-wrap:wrap;gap:10px 44px;list-style:none;padding:0;margin:0;max-width:none!important}.ask-facts b{display:block;font:600 30px/1.15 "Barlow Condensed",sans-serif}
+.ask-code{background:var(--box);border-radius:8px;padding:24px 28px 26px}.ask-code b{display:block;font:700 clamp(44px,5vw,62px)/1.1 "Barlow Condensed",sans-serif;letter-spacing:.05em;user-select:all}.ask-code .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}.ask-code button{font:600 21px/1.1 "Barlow Condensed",sans-serif;color:inherit;background:none;border:2px solid var(--soft);border-radius:6px;padding:12px 18px;cursor:pointer}.ask-code button:hover{border-color:var(--ink)}.ask-code .go{font-size:23px;padding:14px 20px}.ask-code form{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}.ask-code input{font:600 24px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;width:9.5em;color:inherit;background:var(--page);border:2px solid var(--soft);border-radius:6px;padding:10px 14px}
+</style>
+<section class="wrap ask-cover" data-cover>{{picture rome-colosseum-run 100vw}}<div><h1 data-title>Somebody would like to run with you</h1><p class="when" data-when></p><p class="zone" data-zone></p><p class="lead" data-lead>Walk or run together, each on your own treadmill, in places like ancient Rome or the Great Wall.</p></div></section>
+<section class="wrap" data-facts hidden aria-label="The run"><ul class="ask-facts"></ul></section>
+<section class="wrap" aria-labelledby="with"><div class="pair">
+<div><h2 id="with">You have {{name}}</h2><div data-has><p>Open Events in the game and type in the code you were given.</p></div></div>
+<div><h2>This is new to you</h2><p>{{name}} shows real and ancient places on your screen while you walk or run on your treadmill. The people you run with appear beside you on the road.</p><p>You need a Windows computer near your treadmill, and about ten minutes to set it up. It is free, and asks for no email and no password.</p>{{download}}<p class="quiet" data-then></p></div></div></section>
+<section class="wrap" aria-labelledby="good"><h2 id="good">Good to know</h2><ul class="plain"><li>Every pace is welcome. Walkers and runners can share the same road.</li><li>Only you start your belt. Nothing from the internet can start, stop or change it.</li><li>Have a look at <a href="download.html">what your computer needs</a> and at <a href="treadmills.html">how far we are with your treadmill</a>.</li><li>If you cannot come, you do not have to do anything.</li></ul></section>
+<script src="join/join.js" defer></script>

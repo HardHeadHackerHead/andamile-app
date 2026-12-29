@@ -10,7 +10,7 @@ We all run on the same road. These rules keep it friendly.
 
 ## Honest runs
 
-- **Send only runs you ran or walked yourself.** A mistake is no problem: tell us, or delete the run.
+- **Send only runs you ran or walked yourself.** A mistake is no problem: tell us with the feedback button.
 - Runs that cannot be true are refused. Runs that look unlikely are hidden until a person has looked at them.
 
 ## Your body comes first

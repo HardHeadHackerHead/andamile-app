@@ -1,0 +1,19 @@
+<!--
+title: Tell us
+about: Something does not work, you have an idea, or you own a treadmill that is not on our list. No account needed.
+script: feedback.js
+-->
+<section class="wrap title"><h1>Tell us</h1>
+<p class="lead">No account needed. A person reads it.</p></section>
+<section class="wrap desk"><form id="tell" class="form" novalidate>
+<fieldset class="pick"><legend>What is it about?</legend>
+<label><input type="radio" name="topic" id="problem" value="problem" checked> Something does not work</label>
+<label><input type="radio" name="topic" id="belt" value="belt"> The belt did something it should not</label>
+<label><input type="radio" name="topic" id="device" value="device"> I own a treadmill, a strap or a sensor</label>
+<label><input type="radio" name="topic" id="idea" value="idea"> An idea</label></fieldset>
+<p class="note" data-for="belt" hidden><strong>Please use the treadmill’s own buttons from now on.</strong> If somebody is hurt, get help first. Do not try it again to find out.</p>
+<div class="two" data-for="device" hidden><label>Maker <input name="maker" maxlength="40" autocomplete="off"></label><label>Model <input name="model" maxlength="60" autocomplete="off"></label></div>
+<label><span data-ask>What happened, and what did you expect?</span><textarea name="text" rows="6" maxlength="1800"></textarea></label>
+<p class="quiet">Leave out anything private. We cannot write back, because we do not ask who you are.</p>
+<p><button class="go" type="submit">Send</button></p><p class="say" role="status"></p></form>
+<noscript><p>Sending needs JavaScript, which is switched off in your browser.</p></noscript></section>

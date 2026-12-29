@@ -8,7 +8,10 @@ You can run without an account and without the internet. Then your runs, your he
 - Whom you asked to be friends, whom you blocked, and what you reported.
 - What you chose here: who runs with you, whether others may run beside your recorded runs, and your age group if you gave it.
 - Finished runs, if you said yes: the route, the start, the time, the distance, how far you were every few seconds, and whether a treadmill or a sensor measured it.
-- Events and groups you joined, your credits and your gear.
+- Events and groups you joined, your invitations, your credits and your gear.
+- Your crew and what your runs did for its journey. If you share your runs with your friends' news: your runs and badges there, for two weeks, and the answers you gave to others.
+- A thank-you you sent to somebody after a run, for two weeks.
+- The places where you are signed in, such as "Game on Windows" or the website, and when each was last used.
 - When your account was made, when you last changed your name, and when you were last online.
 - Messages we wrote to you.
 
@@ -19,25 +22,27 @@ You can run without an account and without the internet. Then your runs, your he
 
 ## What others see
 
-- While you run: your name, your runner, where on the route you are and how fast, but only the people you chose. This is kept only while you run and is not written down.
+- While you run: your name, your runner, where on the route you are and how fast, but only the people you chose. It is never written down. The server remembers for a few hours who ran near whom, so that you can say thanks afterwards, and then forgets it.
 - On leaderboards and in event results: your name, your runner, your time and the day.
+- In a group or a crew: the people in it see your name and your runner, whatever you chose above.
 - Your runner has the height and build you gave it, so that others can see it. The game never shows them as numbers. Your runner does not have to look like you.
 
 ## The key to your account
 
-There is no password. Your computer holds a key, and the recovery code moves the account to another computer. The server keeps only a fingerprint of both and cannot read them back, so we cannot send you a lost code.
+There is no password. Every place where you are signed in holds a key of its own, and the recovery code brings the account back if you lose them all. The server keeps only a fingerprint of each and cannot read them back, so we cannot send you a lost code.
 
 ## Where it is kept
 
-The server runs at the hosting company Railway. New versions and maps are downloaded from GitHub. Like every website, both see your internet address when your computer talks to them. Our own server uses the address only for a short time, to stop too many tries, and never writes it down. We do not sell or pass on anything, and there is no advertising and no tracking.
+The server and the website run at the hosting company Railway. New versions and maps are downloaded from GitHub. Like every website, both see your internet address when your computer talks to them. Our own server uses the address only for a short time, to stop too many tries, and never writes it down. We do not sell or pass on anything, and there is no advertising and no tracking.
 
-## Feedback and crash reports
+## Feedback, crash reports and treadmill reports
 
-Feedback you write is kept without your account. Crash reports are sent only if you allowed it in the settings, and hold nothing about you.
+Feedback you write is kept without your account. Crash reports are sent only if you allowed it in the settings, and hold nothing about you. If you help us with a new treadmill or strap, you see everything before it is sent. It is about the machine, and your name is in it only if you want to be thanked.
 
 ## Seeing it, taking it with you, deleting it
 
 - **Download my data** gives you everything the server has about you, in one file.
 - **Delete my account** removes it from the server at once. The nightly copies of the database are kept for 7 days, and then it is gone from them too.
+- What you sent about a treadmill stays, because others run with it, but without you. A crew keeps the distance you ran for it, without your name.
 - Reports that are settled and messages you have read are deleted after 90 days.
 - Changed your mind about something? Every choice can be changed at any time under "My account".

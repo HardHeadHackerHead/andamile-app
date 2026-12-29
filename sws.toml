@@ -1,0 +1,16 @@
+[general]
+root = "/public"
+page404 = "/public/404.html"
+compression = true
+cache-control-headers = false
+security-headers = true
+log-level = "warn"
+threads-multiplier = 1
+
+[advanced]
+[[advanced.headers]]
+source = "**/*"
+headers = { Cache-Control = "no-cache" }
+[[advanced.headers]]
+source = "{pictures,fonts}/**"
+headers = { Cache-Control = "public, max-age=604800" }

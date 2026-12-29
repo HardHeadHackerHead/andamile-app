@@ -2,7 +2,7 @@
 
 Run real and ancient places on your own treadmill: Rome in the year 320, the Great Wall, trails in Florida. Free, for Windows, and it works without internet.
 
-**[Look at the website](https://hardheadhackerhead.github.io/trailhead-app/)**
+**[Look at the website](https://website-production-1aade41a.up.railway.app/)**
 
 **The first test version is coming soon.** When it is here, you find it under [Releases](https://github.com/HardHeadHackerHead/trailhead-app/releases).
 
@@ -18,9 +18,9 @@ Run real and ancient places on your own treadmill: Rome in the year 320, the Gre
 
 ## How to help
 
-- **You own a treadmill, a strap or a sensor?** [Tell us which one](https://github.com/HardHeadHackerHead/trailhead-app/issues/new?template=device.yml).
-- **Something does not work?** [Report it](https://github.com/HardHeadHackerHead/trailhead-app/issues/new?template=problem.yml).
-- **The belt did something it should not?** Use its own buttons from now on and [tell us at once](https://github.com/HardHeadHackerHead/trailhead-app/issues/new?template=belt.yml).
+- **You own a treadmill, a strap or a sensor?** [Tell us which one](https://website-production-1aade41a.up.railway.app/feedback.html#device).
+- **Something does not work?** [Report it](https://website-production-1aade41a.up.railway.app/feedback.html#problem).
+- **The belt did something it should not?** Use its own buttons from now on and [tell us at once](https://website-production-1aade41a.up.railway.app/feedback.html#belt).
 
 ## Changing the website
 

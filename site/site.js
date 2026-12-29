@@ -11,7 +11,7 @@
     const button = make('button', '', { type: 'button' }), calm = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData || /2g|3g/.test(navigator.connection?.effectiveType ?? '') || innerWidth < 900; let video;
     const say = () => { button.textContent = !video ? `Play the film, ${film.dataset.size} MB, no sound` : video.paused ? 'Play the film' : 'Pause the film'; };
     const play = () => { if (!video) { video = make('video', '', { muted: true, loop: true, playsInline: true, src: film.dataset.film }); video.setAttribute('aria-hidden', 'true'); video.addEventListener('playing', () => { video.classList.add('on'); say(); }); video.addEventListener('pause', say); video.addEventListener('error', () => { video.remove(); button.remove(); }); button.before(video); } video.play().catch(say); };
-    button.onclick = () => (video && !video.paused ? video.pause() : play()); film.append(button); say(); if (!calm) (document.readyState === 'complete' ? play() : addEventListener('load', play));
+    button.onclick = () => (video && !video.paused ? video.pause() : play()); film.append(button); say(); new IntersectionObserver(([e]) => { if (!video) return; if (!e.isIntersecting && !video.paused) { video.away = true; video.pause(); } else if (e.isIntersecting && video.away) { video.away = false; play(); } }).observe(film); if (!calm) (document.readyState === 'complete' ? play() : addEventListener('load', play));
   }
 
   // The newest version.
@@ -26,20 +26,22 @@
   const now = $('[data-now]');
   if (now) ask(`${server}/v1/now`).then((d) => { const n = Object.values(d?.now ?? {}).reduce((a, b) => a + (+b || 0), 0); if (n) { now.textContent = n === 1 ? 'One person is running now.' : `${n} people are running now.`; now.hidden = false; } });
 
-  // The next events, in the visitor's own time.
-  const events = $('[data-events]');
-  if (events) ask(`${server}/v1/events`).then((d) => {
-    const next = (Array.isArray(d?.events) ? d.events : []).filter((e) => e.kind === 'event' && e.state !== 'over').sort((a, b) => a.start - b.start).slice(0, 6); if (!next.length) return;
-    const ul = make('ul', '', { className: 'coming' }), when = (s) => new Date(s * 1000).toLocaleString('en-US', { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
-    for (const e of next) { const li = make('li', ''); li.append(make('h3', e.title), make('p', e.state === 'running' ? 'Running now' : when(e.start))); if (e.joined > 0) li.append(make('p', e.joined === 1 ? 'One person has joined.' : `${e.joined} people have joined.`)); ul.append(li); }
+  // The next events, in the visitor's own time, and a clock that counts down to the first of them.
+  const events = $('[data-events]'), race = $('[data-race]'), when = (s) => new Date(s * 1000).toLocaleString('en-US', { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+  if (events || race) ask(`${server}/v1/events`).then((d) => {
+    const off = d?.now ? d.now * 1000 - Date.now() : 0, next = (Array.isArray(d?.events) ? d.events : []).filter((e) => e.kind === 'event' && e.state !== 'over').sort((a, b) => a.start - b.start).slice(0, 6); if (!next.length) return;
+    const first = next.find((e) => e.start * 1000 > Date.now() + off); if (race && first) { const clock = $('.race-clock', race), two = (n) => String(n).padStart(2, '0'); $('.race-name', race).textContent = first.title; $('.race-when', race).textContent = when(first.start);
+      const show = () => { const s = Math.max(0, Math.round((first.start * 1000 - Date.now() - off) / 1000)), days = Math.floor(s / 86400); clock.replaceChildren(...(days ? [String(days), make('small', days === 1 ? 'day' : 'days')] : []), `${two(Math.floor(s / 3600) % 24)}:${two(Math.floor(s / 60) % 60)}:${two(s % 60)}`); }; show(); setInterval(() => document.hidden || show(), 1000); race.hidden = false; }
+    if (!events) return; const ul = make('ul', '', { className: 'coming' });
+    for (const e of next) { const li = make('li', ''); li.append(make('h3', e.title), make('p', e.state === 'running' ? 'Running now' : when(e.start)), make('p', e.joined === 1 ? 'One person has joined.' : e.joined > 1 ? `${e.joined} people have joined.` : 'Nobody has joined yet.', { className: 'soft' })); ul.append(li); }
     events.replaceChildren(ul, make('p', 'Times are shown in your own time zone. You join in the game.', { className: 'quiet' }));
   });
 
   // Search in the device list.
   const find = $('#find');
   if (find) {
-    const rows = all('#devices tbody tr'); $('.find').hidden = false; $('.find').onsubmit = (e) => e.preventDefault();
-    const look = () => { const want = find.value.toLowerCase().split(/\s+/).filter(Boolean); let n = 0; for (const r of rows) { r.hidden = !want.every((w) => r.textContent.toLowerCase().includes(w)); n += !r.hidden; } $('#found').textContent = want.length ? (n === 1 ? '1 device' : `${n} devices`) : ''; $('#none').hidden = n > 0; };
+    const rows = all('#devices tbody tr:not(.kind)'); $('.find').hidden = false; $('.find').onsubmit = (e) => e.preventDefault();
+    const look = () => { const want = find.value.toLowerCase().split(/\s+/).filter(Boolean); let n = 0; for (const r of rows) { r.hidden = !want.every((w) => r.textContent.toLowerCase().includes(w)); n += !r.hidden; } $('#found').textContent = want.length ? (n === 1 ? '1 device' : `${n} devices`) : ''; $('#none').hidden = n > 0; for (const h of all('#devices .kind')) { let e = h.nextElementSibling, any = false; while (e && !e.classList.contains('kind')) { any ||= !e.hidden; e = e.nextElementSibling; } h.hidden = !any; } };
     find.oninput = look; look();
   }
 })();

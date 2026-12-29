@@ -1,0 +1,15 @@
+/* The one door to our server, for the pages that write to it. The key of an account lies only in this browser. Everything that comes back is shown as text, never as HTML. */
+export const $ = (q, from = document) => from.querySelector(q), SERVER = document.body.dataset.server;
+const KEY = 'account'; let memory = null; // when the browser keeps nothing, the key lives as long as the page
+export const key = { get() { try { return JSON.parse(localStorage.getItem(KEY)) ?? memory; } catch { return memory; } }, set(v) { memory = v; try { if (v) localStorage.setItem(KEY, JSON.stringify(v)); else localStorage.removeItem(KEY); } catch { /* private window */ } } };
+export class Problem extends Error { constructor(text, status) { super(text); this.status = status; } }
+export async function ask(method, path, body, without) {
+  const token = without ? null : key.get()?.token; let r; try { r = await fetch(SERVER + path, { method, credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(20000), headers: { ...(body === undefined ? {} : { 'content-type': 'application/json' }), ...(token ? { authorization: `Bearer ${token}` } : {}) }, body: body === undefined ? undefined : JSON.stringify(body) }); } catch { throw new Problem('Our server does not answer right now. Please try again later.', 0); }
+  const data = await r.json().catch(() => ({})); if (r.ok) return data; if (r.status === 401 && token) { key.set(null); dispatchEvent(new Event('signed-out')); } throw new Problem(typeof data.problem === 'string' ? data.problem : r.status === 429 ? 'That was a lot in a short time. Please try again later.' : 'That did not work. Please try again later.', r.status);
+}
+/** Makes an element. Strings become text. */
+export function make(tag, more = {}, ...inside) { const e = document.createElement(tag); for (const [k, v] of Object.entries(more)) if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (k in e && k !== 'list') e[k] = v; else e.setAttribute(k, v); e.append(...inside.flat().filter((c) => c != null && c !== false)); return e; }
+/** Does something while a button waits, and says under it how it went. */
+export async function busy(button, say, work) { if (button.disabled) return; button.disabled = true; say.textContent = ''; say.classList.remove('bad'); try { await work(); } catch (e) { say.textContent = e instanceof Problem ? e.message : 'Something went wrong on this page. Please try again.'; say.classList.add('bad'); if (!(e instanceof Problem)) console.error(e); } finally { button.disabled = false; } }
+export function copy(text) { const b = make('button', { type: 'button', className: 'plainly' }, 'Copy'); b.onclick = async () => { try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } catch { b.textContent = 'Select it and copy it by hand'; } setTimeout(() => (b.textContent = 'Copy'), 2500); }; return b; }
+export const day = (s) => new Date(s * 1000).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });

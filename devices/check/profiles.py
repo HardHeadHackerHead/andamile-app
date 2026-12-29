@@ -13,6 +13,7 @@ them (`message`) and commands.py sends them. That is for the owner's own compute
 
 No Bluetooth and no network in this file. The public repository uses it too, with nothing but Python itself.
 """
+import fnmatch
 import hashlib
 import json
 import math
@@ -29,8 +30,20 @@ import limits
 _here = Path(__file__).resolve().parent
 FOLDER = _here.parent if (_here.parent / "schema.json").is_file() else _here.parent / "shared" / "devices"  # the first in the public repository
 MAX_PROFILE, MAX_LIST, MAX_RECORDING, MAX_PROFILES, MAX_PACKETS = 16_000, 2 << 20, 320_000, 2000, 6000
-NEVER_WRITE = ("fe59", "1530", "ffc0", "00001530-1212-efde-1523-785feabcd123", "f000ffc0-0451-4000-b000-000000000000",
-               "00010203-0405-0607-0809-0a0b0c0d1912")  # where well-known chips take new firmware
+# Where nothing is ever written, whoever asks: places where chips take new firmware or keep their own settings. A name
+# here blocks a service and a characteristic alike, and "*" stands for the whole family. Sources: Nordic's
+# bluetooth-numbers-database, Nordic, ST, Espressif and Renesas documents; the last lines are from open projects.
+NEVER_WRITE = (
+    "fe59", "*-f315-4f60-9fb8-838830daea50", "0000153?-1212-efde-1523-785feabcd123", "0000162?-1212-efde-1623-785feabcd123",  # Nordic and Lego DFU
+    "8d53dc1d-1db7-4cd3-868b-8a527460aa84", "da2e7828-fbce-4e01-ae9e-261174997c48",                          # SMP (mcumgr)
+    "ffc?", "f000ffc?-0451-4000-b000-000000000000", "f000ffd?-0451-4000-b000-000000000000",                    # Texas Instruments OAD, reset
+    "fe20", "fe22", "fe23", "fe24", "0000fe2?-cc7a-482a-984a-7f2ed5b3e58f", "0000fe2?-8e22-4541-9d4c-21edae82ed19",  # ST
+    "fef5", "8082caa8-41a6-4021-91c6-56f9b954cc34", "8018", "802?",                                             # Renesas/Dialog, Espressif
+    "e95d93b?-251d-470a-a062-fa1922dfa9a8", "ef6801*", "a3c875*-8ed3-4bdf-8a39-a01bebede295",                 # settings of boards and beacons
+    "00010203-0405-0607-0809-0a0b0c0d1912", "00010203-0405-0607-0809-0a0b0c0d2b1?",                            # Telink
+    "1d14d6ee-fd63-4fa1-bfa4-8f47b42119f0", "f7bf3564-fb6d-4e53-88a4-5e37e0326063", "984227f3-34fc-4045-a5d0-2c581f81a153",  # Silicon Labs
+    "0000d0ff-3c17-d293-8e48-14fe2e4da212", "feb3", "fed?", "ae00", "ae0?",                                     # Realtek, Alibaba, Jieli
+    "49535343-6daa-4d02-abf6-19569aca69fe", "49535343-aca3-481c-91ec-d85e28a60318")                            # settings of Microchip/ISSC serial chips
 NOT_PROFILES = ("schema.json", "version.json")
 FTMS = "1826"
 STANDARD = {"ftms": (FTMS, "2acd"), "rsc": ("1814", "2a53"), "heart": ("180d", "2a37")}
@@ -129,6 +142,8 @@ def schema(folder=FOLDER):
 @dataclass(frozen=True)
 class Profile:
     data: dict
+    origin: str = "list"   # "list": ours, signed. "local": the person's own. "community": a stranger's, not approved
+    hash: str = ""
 
     def __getattr__(self, name):
         if name in ("id", "version", "kind", "maker", "model", "step", "match", "reads"):
@@ -211,12 +226,16 @@ def span(commands, what):
     return p["low"] * k, min(p["high"] * k, most)
 
 
+def never_write(uuid):
+    """The standard's own places (device name, bonding, the treadmill's control point) belong to our own code only."""
+    u = short(uuid)
+    return bool(re.fullmatch("(18|2[abc])[0-9a-f]{2}", u)) or any(fnmatch.fnmatchcase(u, b) for b in NEVER_WRITE)
+
+
 def read_commands(c, reads):
     """What a person can get wrong when writing down a language, as far as it can be seen without the machine."""
-    if c["service"] in NEVER_WRITE or c["characteristic"] in NEVER_WRITE:
-        raise Bad("commands: nothing is ever sent to where firmware is changed")
-    if re.fullmatch("18[0-9a-f]{2}", c["service"]) or re.fullmatch("2[ab][0-9a-f]{2}", c["characteristic"]):
-        raise Bad("commands: only for the maker's own characteristic, never for a standard one")
+    if never_write(c["service"]) or never_write(c["characteristic"]):
+        raise Bad("commands: nothing is ever sent there. It belongs to the standard, to the firmware or to the chip's settings")
     if reads["speaks"] not in ("layout", "ftms"):
         raise Bad("commands: the app must be able to read the speed")
     if ("alive" in c) != ("every" in c):
@@ -267,15 +286,44 @@ def print_of(profile):
     """Changes with everything that could change what is sent or read. A passed setup counts for one print only."""
     if profile is None:
         return ""
+    if profile.origin == "community":
+        return f"c-{profile.hash[:32]}"  # any other text is another profile
     what = {k: profile.data.get(k) for k in ("reads", "control", "abilities", "commands", "quirks", "limits")}
     return hashlib.sha256(json.dumps(what, sort_keys=True).encode()).hexdigest()[:16]
 
 
-def read_profile(value, rules, local=False):
+def hash_of(text):
+    """What a profile of a stranger is known by: the SHA-256 of its text exactly as it was sent."""
+    return hashlib.sha256(text.encode("utf-8", "surrogatepass")).hexdigest()
+
+
+def lengths(profile):
+    """How long the messages are that this profile would send."""
+    return sorted({len(f["message"]) // 2 for f in profile.data.get("commands", {}).values() if isinstance(f, dict)})
+
+
+def read_community(text, rules):
+    """The text of a profile that somebody else wrote and nobody approved. Never trusted: the same rules as for the
+    list, and some more."""
+    if not isinstance(text, str):
+        raise Bad("not a text")
+    value = load(text, MAX_PROFILE)
+    p = read_profile(value, rules, origin="community")
+    if p.kind != "treadmill" or p.speaks == "own":
+        raise Bad("only treadmills")
+    if not all(len(n.strip()) >= 4 for n in p.match.get("names", ["", ""])):
+        raise Bad("match: needs names of at least 4 letters")
+    if max(lengths(p), default=0) > 20:
+        raise Bad("commands: a message is too long")
+    return Profile(value, "community", hash_of(text))
+
+
+def read_profile(value, rules, local=False, origin=None):
     """A Profile, or Bad. The schema decides about the shape, the lines below about what fits together.
-    local: written by the person, for this computer only."""
+    local: written by the person, for this computer only. origin "community": see read_community."""
+    origin = origin or ("local" if local else "list")
     fits(value, rules)
-    p, reads, match = Profile(value), value["reads"], value["match"]
+    p, reads, match = Profile(value, origin), value["reads"], value["match"]
     speaks = reads["speaks"]
     given = set(reads) - {"speaks"}
     need = {"ant": {"ant"}, "layout": {"service", "characteristic", "fields"}, "advert": {"fields"}}.get(speaks, set())
@@ -315,12 +363,14 @@ def read_profile(value, rules, local=False):
     if able and (not control or "stop" not in able):
         raise Bad("abilities: only with control, and never without stop")
     if "commands" in value:
-        if not local and value["step"] != "works":
+        if origin == "list" and value["step"] != "works":
             raise Bad("commands: on the public list only at step works")
         read_commands(value["commands"], reads)
         if able and able != p.abilities_described():
             raise Bad("abilities: must be the ones that commands describe")
-    if local and value["step"] != "heard":
+    if origin == "community" and value["step"] not in ("heard", "reads"):
+        raise Bad("step: what nobody has approved is `heard` or `reads`")
+    if origin == "local" and value["step"] != "heard":
         raise Bad("step: a profile on your own computer is always `heard`")
     if value["step"] in ("testing", "works"):
         if not control or "firmware" not in value:
@@ -382,6 +432,8 @@ class Book:
         self.rules = schema(folder)
         self.version = load((Path(folder) / "version.json").read_bytes(), 1000)["version"]
         self.local = {}  # profiles the person wrote, by id
+        self.community = {}  # what others added and the person chose to use, by hash
+        self.gone = set()    # hashes of such profiles whose control was taken away
         self.taken = {}  # id -> version of the profile whose control was taken away on the quick way
         self.put([load(path.read_bytes(), MAX_PROFILE) for path in files(folder)])
 
@@ -400,14 +452,22 @@ class Book:
     def match(self, advert, services=None):
         """The profile that fits most closely, or None. Services found after connecting count as well."""
         have = {short(s) for s in (advert.get("services") or ())} | {short(s) for s in services or ()}
-        for book in (self.local, self.profiles):  # one's own description comes first
-            best = max(((suits(p, advert, have), -STEP_ORDER[p.step], p.id) for p in book.values()), default=(0,))
-            if best[0]:
-                return book[best[2]]
-        return None
+        def best(book):
+            found = max(((suits(p, advert, have), -STEP_ORDER[p.step], i) for i, p in book.items()), default=(0,))
+            return book[found[2]] if found[0] else None
+        if own := best(self.local):  # one's own description comes first
+            return own
+        ours, theirs = best(self.profiles), best(self.community)
+        # Then what the person chose from others, but only as long as we know no better, and never around a withdrawal.
+        if theirs and (ours is None or ours.speaks != "own" and self.step(ours) in ("heard", "reads")):
+            return theirs
+        return ours
 
     def is_local(self, profile):
         return profile is not None and self.local.get(profile.id) is profile
+
+    def is_community(self, profile):
+        return profile is not None and self.community.get(profile.hash) is profile
 
     @staticmethod
     def print_of(profile):
@@ -416,6 +476,8 @@ class Book:
     def step(self, profile):
         if self.is_local(profile):
             return profile.step
+        if profile.origin == "community":
+            return "heard" if self.is_community(profile) and profile.hash not in self.gone else "withdrawn"
         p = self.profiles.get(profile.id)
         return "withdrawn" if p is None or p.version <= self.taken.get(p.id, 0) else p.step
 
@@ -427,7 +489,7 @@ class Book:
             if not experimental:
                 return None
         else:
-            p = profile if self.is_local(profile) else self.profiles.get(profile.id)
+            p = profile if self.is_local(profile) or self.is_community(profile) else self.profiles.get(profile.id) if profile.origin == "list" else None
             if p is None or p.speaks == "own" or self.step(p) == "withdrawn":
                 return None
             works = self.step(p) == "works" and isinstance(firmware, str) and firmware in p.data["firmware"]
