@@ -1,0 +1,2 @@
+{ "people": [["maya", "Maya"], ["walt", "Walt"], ["sam", "Sam"], ["lin", "Lin"]], "shirts": [["none", "Orange"], ["shirt-seventy-nine"], ["shirt-tide"], ["shirt-first-light"], ["shirt-greatwall"]], "shoes": [["none", "White"], ["shoes-retro"], ["shoes-race"]], "first": ["maya", "none", "none"],
+  "about": { "maya": "a large woman with her hair in a bun, walking", "walt": "an older man with white hair, walking", "sam": "a very big man, walking", "lin": "a slim woman with a ponytail, running" } }

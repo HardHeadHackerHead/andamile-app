@@ -1,46 +1,33 @@
 <!--
-title: run real and ancient places on your own treadmill
-about: A free Windows game that turns your treadmill into Rome in the year 320, the Great Wall and quiet Florida trails. Works without internet.
-script: run.js
+title: your treadmill faces a wall. Open it
+about: A free Windows game for people who own a treadmill. Walk or run through ancient Rome, along the Great Wall and down quiet Florida trails, at your own pace.
+script: home.js
 -->
-<section class="start" id="start" data-place="Start" aria-labelledby="top">
-<div class="film" data-film="film.mp4" data-size="{{filmsize}}">{{hero rome-colosseum-run}}</div>
-<div class="words"><h1 id="top">All roads lead to Rome. So does your treadmill.</h1>
-<p class="lead">{{name}} is a free game for Windows that turns a treadmill into real and ancient places. No internet needed, no account, no price.</p>
-{{download}}</div>
-<a class="onward" href="#treadmill">Scroll, and you run</a>
-</section>
+<noscript><style>.wall{height:auto}.wall .stage{position:relative;height:auto;padding-top:var(--full);--hole:330;--thread:0;--mill:1;--then:1}.wall :is(.world,.room){inset:0 0 auto;height:var(--full)}.wall .first{inset:0 0 auto}.wall .open{display:none}.wall .then{position:relative;left:auto;bottom:auto;width:auto;padding:34px var(--side);transform:none}.wall .then::before{display:none}.line{animation:none}</style></noscript>
+<section class="wall" id="top" aria-labelledby="say"><div class="stage">
+<div class="world">{{loop rome}}</div>
+{{room}}
+<div class="first"><h1 id="say">Your treadmill faces a wall.</h1><a class="open" href="#game">Open it</a><p class="what">A free running game for Windows. Coming soon.</p></div>
+<div class="then"><p class="big-say">Now it faces Rome.</p><p class="lead">{{name}} is a free game for Windows. Your treadmill moves, the road moves, and you walk or run through places worth seeing.</p>{{download}}</div>
+<button type="button" class="hold" data-hold hidden>Hold the pictures still</button>
+</div></section>
 
-<section class="scene" id="treadmill" data-place="Porta Appia" aria-labelledby="how"><div class="still">{{picture rome-gate 100vw}}</div>
-<div class="words"><h2 id="how">It runs as fast as you do</h2>
-<dl class="ways">
-<div><dt>Your treadmill and the game talk</dt><dd>The belt follows the hills and your workout, within limits that you set.</dd></div>
-<div><dt>Your treadmill only tells its speed</dt><dd>You use its own buttons, and the game reads along.</dd></div>
-<div><dt>Your treadmill says nothing</dt><dd>A small sensor on your shoe or on the belt does it, however old the treadmill is.</dd></div></dl>
-<p>So far it has run on one treadmill, in the first way. <a href="treadmills.html">Look for yours, or help us add it</a>.</p></div></section>
+{{trailer}}
+<section class="hill" id="game" aria-labelledby="hill"><div class="wrap-text"><h2 id="hill">The hill is real</h2><p class="lead">When the road climbs, the deck rises under your feet, as much as you allow. When it goes down again, so do you.</p></div>
+<div class="side-by-side"><figure class="deck"><canvas data-deck width="720" height="512"></canvas><figcaption><b data-percent>4.0</b> % incline</figcaption>{{deck}}</figure><figure class="shown">{{loop climb}}</figure></div>
+<p class="wrap-text quiet">So far the game has moved one model of treadmill, ours. On others you press the buttons yourself and the game reads along, or a small sensor tells your speed. <a href="treadmills.html">Look for yours</a>.</p></section>
 
-<section class="bands" id="places" data-place="Places" aria-labelledby="also"><h2 id="also" class="hide">Other places</h2>
-{{legs}}
-</section>
+<section class="choose" id="places" aria-labelledby="where" data-choose>{{choose}}</section>
 
-<section class="reveal" id="colosseum" data-place="Colosseum" data-shot="rome-colosseum" style="--at:.31" aria-labelledby="real"><div class="pin"><div class="shot">{{picture rome-colosseum-shot 100vw}}</div>
-<div class="words right"><h2 id="real">Measured first, then imagined</h2>
-<p>What still stands in Rome has its true place, size and direction. Colours, houses and people are a careful guess. <a href="places.html#rome">What is real, place by place</a>.</p></div></div></section>
+<section class="dress" id="you" aria-labelledby="who" data-dress>{{dress}}</section>
 
-<section class="scene city" id="together" data-place="Over the city" aria-labelledby="with"><div class="still">{{picture rome-forum-run 100vw}}</div><div class="handle" data-turn></div>
-<div class="words"><h2 id="with">Alone, or at the same time</h2>
-<div class="race" data-race><p class="race-name">Saturday 5K in Rome</p><p class="race-clock" role="timer" aria-live="off">Every week</p><p class="race-when">Beginning with the first test version.<span data-now></span></p></div>
-<p>A place, a day, a start time. Everybody runs on their own treadmill, at their own pace. The start is only a clock: <a href="safety.html">nothing from the internet can move your belt</a>.</p></div></section>
+<section class="crew" id="together" aria-labelledby="with"><div class="wrap-text"><h2 id="with">Cross Florida with your sister</h2><p class="lead">Every mile counts for all of you, at any pace, each in your own home. You see your people move along the map.</p><p>Or run side by side on the same road. Or alone: nobody sees you unless you want it.</p></div>
+<div class="shown">{{loop crew}}</div><p class="wrap-text quiet">An example crew. The names are made up.</p></section>
 
-<section class="bring" id="bring" data-place="Jinshanling" aria-labelledby="beside">{{picture greatwall-together 100vw}}
-<div class="words"><h2 id="beside">Somebody beside you</h2>
-<p class="lead">Whoever is on the same road at the same time can appear next to you. Friends, a crew, or people you have never met.</p>
-<p>You decide who sees you. They see your name and your runner, never your weight or your heart rate. We are testing this now. <a href="game.html">See the whole game</a>.</p></div></section>
+<section class="calm" id="calm" aria-labelledby="trust"><h2 id="trust">Quiet promises</h2>
+<ul><li><h3>Stop is always there</h3><p>Large, red, one press. And the safety key of your treadmill comes first. <a href="safety.html">How we keep you safe</a></p></li>
+<li><h3>It costs nothing</h3><p>It began with one treadmill at home. No price, no ads, nothing for sale. Shirts and shoes are earned with miles, walking or running.</p></li>
+<li><h3>It is yours</h3><p>No account, no internet needed. Your heart rate and your weight never leave your computer. <a href="privacy.html">Privacy</a></p></li></ul></section>
 
-<section class="locker" id="locker" data-place="Locker" aria-labelledby="gear"><div class="words"><h2 id="gear">Earned, never bought</h2><p>Every mile brings credits, walking or running. They buy shirts, shoes and headbands for a runner who may look like you.</p></div>
-{{outfits}}</section>
-
-<section class="reveal finish" id="finish" data-place="Circus Maximus" data-shot="rome-finish" style="--at:.6" aria-labelledby="end"><div class="pin"><div class="shot">{{picture rome-finish-shot 100vw}}</div>
-<div class="words"><h2 id="end">The finish</h2><p class="lead">That was 3.64 miles for your thumb. Your legs can have them too.</p>{{download}}<p>You need a treadmill and a computer with Windows 10 or 11 and a good graphics card. <a href="download.html">What else to know</a></p></div></div></section>
-
-<nav class="stops" aria-label="Stops on this page"><a href="#treadmill">Treadmills</a><a href="#places">Places</a><a href="#colosseum">Colosseum</a><a class="last" href="#finish">Download</a></nav>
+<section class="end" id="get" aria-labelledby="fin"><div class="gate">{{gate}}</div><h2 id="fin">Be the first through the gate</h2>{{download}}
+<p>You need a treadmill, and a computer with Windows 10 or 11 and a good graphics card. After the seven places come the trails of Florida, one by one.</p></section>

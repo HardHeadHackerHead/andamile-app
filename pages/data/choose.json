@@ -1,0 +1,3 @@
+{ "weather": { "clear": "Clear midday", "morning": "Misty morning", "golden": "Golden hour", "overcast": "Overcast", "rain": "Light rain", "dusk": "Dusk" },
+  "first": ["bayshore", "golden"], "order": ["bayshore", "rome", "greatwall", "flatwoods", "campbell", "rogers", "forest"],
+  "shows": { "greatwall": "a runner on the Great Wall, heading for a watchtower", "rome": "a runner beside the Colosseum, with people and market stalls around", "flatwoods": "a runner on the paved loop between tall pines", "bayshore": "a runner on the sidewalk along the bay, beside a white balustrade", "campbell": "a runner on the long trail bridge over the bay", "rogers": "a runner on a sandy trail under old oaks", "forest": "a runner on a forest path among spruces" } }

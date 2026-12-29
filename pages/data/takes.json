@@ -1,0 +1,645 @@
+{
+ "skies": {
+  "weather": [
+   "clear",
+   "morning",
+   "golden",
+   "overcast",
+   "rain",
+   "dusk"
+  ],
+  "places": [
+   {
+    "id": "greatwall",
+    "route": "greatwall-jinshanling",
+    "at": 1548
+   },
+   {
+    "id": "rome",
+    "route": "rome-way",
+    "at": 3520
+   },
+   {
+    "id": "flatwoods",
+    "route": "flatwoods-loop",
+    "at": 1864
+   },
+   {
+    "id": "rogers",
+    "route": "rogers-loop",
+    "at": 2866
+   },
+   {
+    "id": "bayshore",
+    "route": "bayshore-north",
+    "at": 4570
+   },
+   {
+    "id": "campbell",
+    "route": "campbell-full",
+    "at": 7215
+   },
+   {
+    "id": "forest",
+    "route": "pine",
+    "at": 1130
+   }
+  ]
+ },
+ "dress": {
+  "W": 520,
+  "H": 860,
+  "people": [
+   {
+    "id": "maya",
+    "mph": 3.4,
+    "look": {
+     "body": "b",
+     "build": 1.45,
+     "hair": "bun",
+     "skin": "#8a5a3c",
+     "hairColor": "#1c1410",
+     "bottoms": "tights",
+     "bottomsColor": "#24303a",
+     "height": 168
+    }
+   },
+   {
+    "id": "walt",
+    "mph": 3.0,
+    "look": {
+     "body": "a",
+     "build": 0.45,
+     "hair": "short",
+     "skin": "#e0b392",
+     "hairColor": "#d9d6d0",
+     "bottomsColor": "#2a3a55",
+     "height": 176
+    }
+   },
+   {
+    "id": "sam",
+    "mph": 3.4,
+    "look": {
+     "body": "a",
+     "build": 1.75,
+     "hair": "short",
+     "skin": "#5f3d28",
+     "hairColor": "#120d0a",
+     "bottomsColor": "#1f2a30",
+     "height": 186
+    }
+   },
+   {
+    "id": "lin",
+    "mph": 6,
+    "look": {
+     "body": "b",
+     "build": 0.25,
+     "hair": "ponytail",
+     "skin": "#d9a982",
+     "hairColor": "#241812",
+     "bottomsColor": "#1f2a30",
+     "height": 164
+    }
+   }
+  ],
+  "shirts": [
+   "none",
+   "shirt-seventy-nine",
+   "shirt-tide",
+   "shirt-first-light",
+   "shirt-greatwall"
+  ],
+  "shoes": [
+   "none",
+   "shoes-retro",
+   "shoes-race"
+  ]
+ },
+ "run": [
+  {
+   "name": "rome",
+   "route": "rome-way",
+   "weather": "golden",
+   "frames": 240,
+   "warm": 42000,
+   "clean": true
+  },
+  {
+   "name": "climb",
+   "route": "greatwall-jinshanling",
+   "weather": "golden",
+   "frames": 360,
+   "warm": 128000,
+   "key": "Digit3"
+  }
+ ],
+ "screens": {
+  "about": "`hub`: taken now by game/tools/hub-shot.mjs. `from`: the newest picture the makers of that page have taken (game/shots); take it anew with their tool when the page has changed.",
+  "hub": {
+   "route": "rome-way",
+   "steps": "gallery,hub"
+  },
+  "from": {
+   "runner": "runner-ui/r6/9-shirt.png",
+   "finish": "finish/11w-finish.png",
+   "events": "online/real/events-in.png",
+   "seen": "online/real/seen.png",
+   "wildlife": "kit/wildlife-1600x900.png",
+   "setup": "machines/last/setup-30-the-deck-goes-up.png",
+   "map": "together/v2world/social-6-journey.png"
+  }
+ },
+ "room": {
+  "about": "0 the room, 1 the treadmill alone in the light outside, 2 and 3 the same for a phone held upright, then the deck going up from 0 to 8 percent",
+  "fps": 24,
+  "window": 90,
+  "hall": 7,
+  "dust": 0,
+  "hills": [
+   1.1632239999999998,
+   1.180332,
+   1.210648,
+   1.251312,
+   1.2885959999999999,
+   1.310384,
+   1.3140239999999999,
+   1.30066,
+   1.2684199999999999,
+   1.22058,
+   1.1778879999999998,
+   1.16,
+   1.160988,
+   1.167384,
+   1.186156,
+   1.2296799999999999,
+   1.2888039999999998,
+   1.3415839999999999,
+   1.377516,
+   1.399408,
+   1.41818,
+   1.444596,
+   1.484532,
+   1.538196,
+   1.5976839999999999,
+   1.640428,
+   1.644276,
+   1.6133359999999999,
+   1.575532,
+   1.5564999999999998,
+   1.567888,
+   1.6063159999999999,
+   1.6521279999999998,
+   1.68,
+   1.679532,
+   1.6565999999999999,
+   1.621032,
+   1.58224,
+   1.544436,
+   1.5063719999999998,
+   1.472156,
+   1.45146,
+   1.439916,
+   1.417192,
+   1.37398,
+   1.32198,
+   1.27232,
+   1.2271839999999998,
+   1.194424
+  ],
+  "envs": [],
+  "sky": {
+   "file": "sky-golden.hdr",
+   "strength": 0.45,
+   "sun": 5.4,
+   "colour": [
+    1,
+    0.7605245046752924,
+    0.5088813208549338
+   ],
+   "way": [
+    -0.8019408049205952,
+    0.5974035030055547
+   ],
+   "toSun": [
+    0.8970686321941876,
+    0.4067366430758002,
+    -0.1727228193166099
+   ]
+  },
+  "clock": [
+   {
+    "eye": [
+     0,
+     -2.85,
+     1.42
+    ],
+    "to": [
+     0,
+     2,
+     1.16
+    ],
+    "fov": 50,
+    "mph": 0,
+    "roll": 0,
+    "glow": 0,
+    "thread": 0,
+    "room": 1,
+    "sun": 0,
+    "drawn": 0,
+    "open": -9
+   },
+   {
+    "eye": [
+     0,
+     -2.85,
+     1.42
+    ],
+    "to": [
+     0,
+     2,
+     1.16
+    ],
+    "fov": 50,
+    "mph": 0,
+    "roll": 0,
+    "glow": 0,
+    "thread": 0,
+    "room": 1,
+    "sun": 1,
+    "drawn": 0,
+    "open": 9
+   },
+   {
+    "eye": [
+     0,
+     -3.02,
+     1.5
+    ],
+    "to": [
+     0,
+     2,
+     1.05
+    ],
+    "fov": 74,
+    "mph": 0,
+    "roll": 0,
+    "glow": 0,
+    "thread": 0,
+    "room": 1,
+    "sun": 0,
+    "drawn": 0,
+    "open": -9
+   },
+   {
+    "eye": [
+     0,
+     -3.02,
+     1.5
+    ],
+    "to": [
+     0,
+     2,
+     1.05
+    ],
+    "fov": 74,
+    "mph": 0,
+    "roll": 0,
+    "glow": 0,
+    "thread": 0,
+    "room": 1,
+    "sun": 1,
+    "drawn": 0,
+    "open": 9
+   },
+   {
+    "eye": [
+     3.7,
+     -2.0,
+     1.45
+    ],
+    "to": [
+     0,
+     -0.02,
+     0.56
+    ],
+    "fov": 22.5,
+    "mph": 0,
+    "roll": 0,
+    "glow": 0,
+    "thread": 0,
+    "room": 1,
+    "sun": 1,
+    "drawn": 0,
+    "open": 9,
+    "deck": 0.0
+   },
+   {
+    "eye": [
+     3.7,
+     -2.0,
+     1.45
+    ],
+    "to": [
+     0,
+     -0.02,
+     0.56
+    ],
+    "fov": 22.5,
+    "mph": 0,
+    "roll": 0,
+    "glow": 0,
+    "thread": 0,
+    "room": 1,
+    "sun": 1,
+    "drawn": 0,
+    "open": 9,
+    "deck": 0.6666666666666666
+   },
+   {
+    "eye": [
+     3.7,
+     -2.0,
+     1.45
+    ],
+    "to": [
+     0,
+     -0.02,
+     0.56
+    ],
+    "fov": 22.5,
+    "mph": 0,
+    "roll": 0,
+    "glow": 0,
+    "thread": 0,
+    "room": 1,
+    "sun": 1,
+    "drawn": 0,
+    "open": 9,
+    "deck": 1.3333333333333333
+   },
+   {
+    "eye": [
+     3.7,
+     -2.0,
+     1.45
+    ],
+    "to": [
+     0,
+     -0.02,
+     0.56
+    ],
+    "fov": 22.5,
+    "mph": 0,
+    "roll": 0,
+    "glow": 0,
+    "thread": 0,
+    "room": 1,
+    "sun": 1,
+    "drawn": 0,
+    "open": 9,
+    "deck": 2.0
+   },
+   {
+    "eye": [
+     3.7,
+     -2.0,
+     1.45
+    ],
+    "to": [
+     0,
+     -0.02,
+     0.56
+    ],
+    "fov": 22.5,
+    "mph": 0,
+    "roll": 0,
+    "glow": 0,
+    "thread": 0,
+    "room": 1,
+    "sun": 1,
+    "drawn": 0,
+    "open": 9,
+    "deck": 2.6666666666666665
+   },
+   {
+    "eye": [
+     3.7,
+     -2.0,
+     1.45
+    ],
+    "to": [
+     0,
+     -0.02,
+     0.56
+    ],
+    "fov": 22.5,
+    "mph": 0,
+    "roll": 0,
+    "glow": 0,
+    "thread": 0,
+    "room": 1,
+    "sun": 1,
+    "drawn": 0,
+    "open": 9,
+    "deck": 3.3333333333333335
+   },
+   {
+    "eye": [
+     3.7,
+     -2.0,
+     1.45
+    ],
+    "to": [
+     0,
+     -0.02,
+     0.56
+    ],
+    "fov": 22.5,
+    "mph": 0,
+    "roll": 0,
+    "glow": 0,
+    "thread": 0,
+    "room": 1,
+    "sun": 1,
+    "drawn": 0,
+    "open": 9,
+    "deck": 4.0
+   },
+   {
+    "eye": [
+     3.7,
+     -2.0,
+     1.45
+    ],
+    "to": [
+     0,
+     -0.02,
+     0.56
+    ],
+    "fov": 22.5,
+    "mph": 0,
+    "roll": 0,
+    "glow": 0,
+    "thread": 0,
+    "room": 1,
+    "sun": 1,
+    "drawn": 0,
+    "open": 9,
+    "deck": 4.666666666666667
+   },
+   {
+    "eye": [
+     3.7,
+     -2.0,
+     1.45
+    ],
+    "to": [
+     0,
+     -0.02,
+     0.56
+    ],
+    "fov": 22.5,
+    "mph": 0,
+    "roll": 0,
+    "glow": 0,
+    "thread": 0,
+    "room": 1,
+    "sun": 1,
+    "drawn": 0,
+    "open": 9,
+    "deck": 5.333333333333333
+   },
+   {
+    "eye": [
+     3.7,
+     -2.0,
+     1.45
+    ],
+    "to": [
+     0,
+     -0.02,
+     0.56
+    ],
+    "fov": 22.5,
+    "mph": 0,
+    "roll": 0,
+    "glow": 0,
+    "thread": 0,
+    "room": 1,
+    "sun": 1,
+    "drawn": 0,
+    "open": 9,
+    "deck": 6.0
+   },
+   {
+    "eye": [
+     3.7,
+     -2.0,
+     1.45
+    ],
+    "to": [
+     0,
+     -0.02,
+     0.56
+    ],
+    "fov": 22.5,
+    "mph": 0,
+    "roll": 0,
+    "glow": 0,
+    "thread": 0,
+    "room": 1,
+    "sun": 1,
+    "drawn": 0,
+    "open": 9,
+    "deck": 6.666666666666667
+   },
+   {
+    "eye": [
+     3.7,
+     -2.0,
+     1.45
+    ],
+    "to": [
+     0,
+     -0.02,
+     0.56
+    ],
+    "fov": 22.5,
+    "mph": 0,
+    "roll": 0,
+    "glow": 0,
+    "thread": 0,
+    "room": 1,
+    "sun": 1,
+    "drawn": 0,
+    "open": 9,
+    "deck": 7.333333333333333
+   },
+   {
+    "eye": [
+     3.7,
+     -2.0,
+     1.45
+    ],
+    "to": [
+     0,
+     -0.02,
+     0.56
+    ],
+    "fov": 22.5,
+    "mph": 0,
+    "roll": 0,
+    "glow": 0,
+    "thread": 0,
+    "room": 1,
+    "sun": 1,
+    "drawn": 0,
+    "open": 9,
+    "deck": 8.0
+   }
+  ],
+  "takes": [
+   {
+    "width": 1600,
+    "height": 900,
+    "samples": 72,
+    "frames": [
+     0,
+     1
+    ]
+   },
+   {
+    "width": 780,
+    "height": 1560,
+    "samples": 72,
+    "frames": [
+     2,
+     3
+    ]
+   },
+   {
+    "width": 900,
+    "height": 640,
+    "samples": 48,
+    "frames": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "bare": true
+   }
+  ]
+ }
+}

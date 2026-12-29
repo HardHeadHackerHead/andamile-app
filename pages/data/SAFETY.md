@@ -7,10 +7,10 @@
 1. **Clip the safety key to your clothes. Every time.** It works when nothing else does.
 2. **Know the treadmill's own Stop button.** Stop in the game travels by radio, and radio can fail. If in doubt, use the treadmill's.
 3. **Start from the side rails.** Step on when the belt is moving slowly.
-4. **Keep two metres free behind you**, and keep children and animals out of the room.
+4. **Keep six feet clear behind you**, and keep children and pets out of the room.
 5. **You set the limits.** Choose your top speed and steepest incline in Settings. The game never asks for more.
 6. **Look ahead, not down, and hold on if you feel dizzy.** The picture moves and the room does not. If it bothers you, choose a calmer camera.
-7. **Listen to your body.** Pain in the chest, dizziness or bad breath: stop, and get help. If you have a heart condition, are pregnant or have not moved for a long time, ask a doctor first.
+7. **Listen to your body.** Pain in the chest, dizziness or trouble breathing: stop, and get help. If you have a heart condition, are pregnant or have not moved for a long time, ask a doctor first.
 
 **What the game may do with your treadmill**
 - *Full control:* it sets speed and incline, only after you have started, only within your limits, and slowly.

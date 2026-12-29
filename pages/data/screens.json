@@ -2,5 +2,8 @@
  "run": "The game while running on the Great Wall: pace, miles, time and heart rate small in the corner, the hill ahead as a line, and a large red Stop button.",
  "menu": "Choosing a place: the Great Wall of China fills the screen, with its hills drawn as an orange line, a Run here button, and small pictures of the other places below.",
  "map": "A crew’s journey on a map of Florida: a line from Tampa past Naples toward the Big Cypress swamp, with the crew’s runners standing where they have arrived.",
- "finish": "After a run on Bayshore Boulevard: 0.96 miles in large numbers, the hills of the run, the credits it brought, and the runner standing at the balustrade."
+ "finish": "After a run on Bayshore Boulevard: 0.96 miles in large numbers, the hills of the run, the credits it brought, and the runner standing at the balustrade.",
+ "setup": "Setting up a treadmill, step by step: the deck goes up a little, to 1 percent, with a drawing of the treadmill, its speed and incline below, and a large red Stop button.",
+ "wildlife": "The wildlife book: a white-tailed deer on a paper page, and the outlines of animals that have not been met yet.",
+ "seen": "Choosing who sees you: everyone on the same road, only friends, or nobody."
 }

@@ -28,7 +28,7 @@ You can run without an account and without the internet. Then your runs, your he
 - In a postcard that somebody else saves, your name stands only if you allowed it in the settings. Without that your runner may be in the picture, without a name.
 - In a group or a crew: the people in it see your name and your runner, whatever you chose above.
 - That you were out this week, and which place your run brought the crew to, stands with your name only as far as "Who runs with me" allows. With "Nobody" your miles count without your name. You can change this for your crew with one switch. How far you went is shown to nobody but you, though in a very small crew people may guess it.
-- Your crew's emblem beside your name while you run, without the name of the crew. You can switch it off.
+- Your crew's emblem beside your name while you run, without the name of the crew. You can turn it off.
 - If you show your runs to your friends: the route, the distance and the day of each run, your badges and the journeys you finished, for two weeks. Never how fast. It is off until you say yes, and saying no takes everything out at once.
 - Your answer to a friend's run, such as "Nice": only that friend sees that it came from you. You can take it back.
 - Your runner has the height and build you gave it, so that others can see it. The game never shows them as numbers. Your runner does not have to look like you.

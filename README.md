@@ -4,7 +4,7 @@ Run real and ancient places on your own treadmill: Rome in the year 320, the Gre
 
 **[Look at the website](https://website-production-1aade41a.up.railway.app/)**
 
-**The first test version is coming soon.** When it is here, you find it under [Releases](https://github.com/HardHeadHackerHead/trailhead-app/releases).
+**The first test version is coming soon.** When it is here, you find it under [Releases](https://github.com/HardHeadHackerHead/andamile-app/releases).
 
 ![A runner on the paved street into the Forum of ancient Rome](site/pictures/share.jpg)
 
@@ -12,7 +12,7 @@ Run real and ancient places on your own treadmill: Rome in the year 320, the Gre
 
 | Folder | What it is |
 |---|---|
-| [Releases](https://github.com/HardHeadHackerHead/trailhead-app/releases) | The finished game to download |
+| [Releases](https://github.com/HardHeadHackerHead/andamile-app/releases) | The finished game to download |
 | `devices/` | Descriptions of treadmills, heart rate straps and sensors that people add together. Plain data, free for everyone |
 | `site/` | The website, made from `pages/` |
 

@@ -3,7 +3,7 @@
   "name": "Andamile",
   "before": ["Trailhead"],
   "working": false,
-  "repo": "HardHeadHackerHead/trailhead-app",
+  "repo": "HardHeadHackerHead/andamile-app",
   "site": "https://website-production-1aade41a.up.railway.app/",
   "server": "https://server-production-38a51717.up.railway.app"
 }

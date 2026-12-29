@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "One treadmill, strap or sensor, described for Trailhead. Data only: nothing in here is ever run.",
+  "title": "One treadmill, strap or sensor, described for Andamile. Data only: nothing in here is ever run.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema", "id", "version", "kind", "maker", "model", "step", "match", "reads", "sources"],
