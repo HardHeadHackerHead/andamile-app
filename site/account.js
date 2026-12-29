@@ -12,7 +12,7 @@ function once(name, recovery) { out.hidden = true; home.hidden = false; hello.te
 const kept = (body, name) => { key.set({ token: body.token, name: body.name ?? name ?? '' }); };
 const on = (id, work) => { const f = $(id); f.addEventListener('submit', (e) => { e.preventDefault(); busy($('button', f), $('.say', f), () => work(f)); }); };
 on('#enter', async (f) => { const code = f.code.value.replace(/[^a-z0-9]/gi, '').toUpperCase(); if (code.length !== 8) throw new Problem('The code has 8 letters.'); kept(await ask('POST', '/v1/account/enter', { code, label: 'Website' }, true)); f.reset(); await inside(); });
-on('#new', async (f) => { const name = f.elements.name.value.trim(); if (name.length < 3) throw new Problem('A name has 3 to 20 letters or digits.'); const a = await ask('POST', '/v1/account', { name, look: {} }, true); kept(a, name); f.reset(); once(a.name ?? name, String(a.recovery)); });
+on('#new', async (f) => { const name = f.elements.name.value.trim(); if (name.length < 3) throw new Problem('A name has 3 to 20 letters or digits.'); const a = await ask('POST', '/v1/account', { name, look: {}, sixteen: f.elements.sixteen.checked }, true); kept(a, name); f.reset(); once(a.name ?? name, String(a.recovery)); });
 on('#recover', async (f) => { const recovery = f.recovery.value.trim(); if (recovery.length < 8) throw new Problem('Please type the whole code.'); kept(await ask('POST', '/v1/account/recover', { recovery }, true)); f.reset(); await inside(); });
 addEventListener('signed-out', () => outside('You are signed out here. Sign in again with a code from the game.'));
 

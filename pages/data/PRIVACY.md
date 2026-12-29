@@ -5,9 +5,11 @@ You can run without an account and without the internet. Then your runs, your he
 ## What the server keeps when you go online
 
 - Your name, the look of your runner, a number and your friend code.
+- Running online is for people of 16 and older. We ask, and do not keep the answer.
+- Gear that we cannot match to your runs is shown only to you.
 - Whom you asked to be friends, whom you blocked, and what you reported.
 - What you chose here: who runs with you, whether others may run beside your recorded runs, and your age group if you gave it.
-- Finished runs, if you said yes: the route, the start, the time, the distance, how far you were every few seconds, and whether a treadmill or a sensor measured it.
+- Finished runs, if you said yes: the route, the start, the time, the distance, how far you were every few seconds, and whether a treadmill or a sensor measured it. After 90 days we keep only one point every half minute, except of your best runs and those you let others race.
 - Events and groups you joined, your invitations, your credits and your gear.
 - Invitations you made, until they end, and the thank-yous you sent or got, for about two weeks.
 - Your crew and what your runs did for its journey. If you share your runs with your friends' news: your runs and badges there, for two weeks, and the answers you gave to others.
@@ -17,7 +19,7 @@ You can run without an account and without the internet. Then your runs, your he
 
 ## What never leaves your computer
 
-- Your heart rate, your weight, calories and steps.
+- Your heart rate, your weight, calories and steps. The one exception is a report about a strap or sensor that you choose to send us: see "Feedback, crash reports and treadmill reports" below.
 - Where you live. We do not ask for an email, a password or a birthday.
 
 ## What others see
@@ -43,7 +45,7 @@ The server and the website run at the hosting company Railway. New versions and 
 
 ## Feedback, crash reports and treadmill reports
 
-Feedback you write is kept without your account. Crash reports are sent only if you allowed it in the settings, and hold nothing about you. If you help us with a new treadmill or strap, you see everything before it is sent. It is about the machine, and your name is in it only if you want to be thanked. If you go through the guided setup and send the result, we keep which steps worked and which did not. If you send it while signed in, it is linked to your account, so that credits and answers reach you. The description of your treadmill, without your name unless you asked to be thanked, is shared with other people who own the same model, also before we have approved it.
+Feedback you write is kept without your account. Crash reports are sent only if you allowed it in the settings, and hold nothing about you. If you help us with a new treadmill, strap or sensor, you see everything before it is sent, and nothing goes until you press Send. It is about the machine, and your name is in it only if you want to be thanked. Your heart rate is taken out and made-up numbers stand in its place. Only if nobody can read your strap yet do we need the real beats of those few minutes: the page then says so before you send them. A report about a foot pod or another sensor holds the speed and steps of the few minutes you recorded. If you go through the guided setup and send the result, we keep which steps worked and which did not. If you send it while signed in, it is linked to your account, so that credits and answers reach you. The description of your treadmill, without your name unless you asked to be thanked, is shared with other people who own the same model, also before we have approved it.
 
 ## Seeing it, taking it with you, deleting it
 
