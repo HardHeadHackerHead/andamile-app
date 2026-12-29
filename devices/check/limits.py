@@ -109,13 +109,28 @@ def clean_rewards(old, value):
     return out
 
 
+LEG = re.compile(r"[a-z0-9-]{1,40}/[a-z0-9-]{1,40}")
+
+
+def clean_legs(value):
+    """Where a run went that was chosen on the map: "map/trail" from metre to metre. Anything else is left out, so that the run itself still counts."""
+    if not isinstance(value, list) or not 0 < len(value) <= 200:
+        return None
+    try:
+        return [[way, meters(a), meters(b)] for way, a, b in value if LEG.fullmatch(way)] or None
+    except (TypeError, ValueError):
+        return None
+
+
 def run_row(run):
     """The few facts of a saved run that badges and journeys count, or None when the file is not a run."""
     try:
         row = {k: run[k] for k in ("id", "startedAt", "route")}
         if not all(isinstance(v, str) and len(v) <= 60 for v in row.values()):
             return None
-        return {**row, "from": meters(run.get("from", 0)), "meters": meters(run["meters"]), "seconds": meters(run["seconds"])}
+        row |= {"from": meters(run.get("from", 0)), "meters": meters(run["meters"]), "seconds": meters(run["seconds"])}
+        legs = clean_legs(run.get("legs"))
+        return {**row, "legs": legs} if legs else row
     except (KeyError, TypeError, ValueError, AttributeError):
         return None
 
