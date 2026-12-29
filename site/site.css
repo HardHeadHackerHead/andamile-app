@@ -115,3 +115,7 @@ main>.title:has(.head-pic){position:relative;z-index:0;display:flex;flex-directi
 .page-index section{scroll-margin-top:64px}
 @media (prefers-reduced-motion:no-preference){.stage:not(.out) :is(.then,.hold){pointer-events:none}}
 .trailer{padding-top:clamp(60px,10vh,120px)}.trailer video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:6px}
+/* thumbs */
+@media(pointer:coarse){footer nav a,main nav a{display:inline-flex;align-items:center;min-height:44px}}
+@media(max-width:380px){.strip,.pair,.wide-picture,.big{max-width:100%}h1{overflow-wrap:break-word}}
+@media(max-width:380px){.outfits{grid-template-columns:repeat(2,minmax(0,1fr))}.outfits>*{min-width:0}.wear{min-width:0;max-width:100%;overflow:hidden}}
