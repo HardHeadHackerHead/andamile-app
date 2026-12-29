@@ -11,7 +11,6 @@ You can run without an account and without the internet. Then your runs, your he
 - Events and groups you joined, your invitations, your credits and your gear.
 - Invitations you made, until they end, and the thank-yous you sent or got, for about two weeks.
 - Your crew and what your runs did for its journey. If you share your runs with your friends' news: your runs and badges there, for two weeks, and the answers you gave to others.
-- A thank-you you sent to somebody after a run, for two weeks.
 - The places where you are signed in, such as "Game on Windows" or the website, and when each was last used.
 - When your account was made, when you last changed your name, and when you were last online.
 - Messages we wrote to you.
@@ -27,6 +26,10 @@ You can run without an account and without the internet. Then your runs, your he
 - On leaderboards and in event results: your name, your runner, your time and the day.
 - In a postcard that somebody else saves, your name stands only if you allowed it in the settings. Without that your runner may be in the picture, without a name.
 - In a group or a crew: the people in it see your name and your runner, whatever you chose above.
+- That you were out this week, and which place your run brought the crew to, stands with your name only as far as "Who runs with me" allows. With "Nobody" your miles count without your name. You can change this for your crew with one switch. How far you went is shown to nobody but you, though in a very small crew people may guess it.
+- Your crew's emblem beside your name while you run, without the name of the crew. You can switch it off.
+- If you show your runs to your friends: the route, the distance and the day of each run, your badges and the journeys you finished, for two weeks. Never how fast. It is off until you say yes, and saying no takes everything out at once.
+- Your answer to a friend's run, such as "Nice": only that friend sees that it came from you. You can take it back.
 - Your runner has the height and build you gave it, so that others can see it. The game never shows them as numbers. Your runner does not have to look like you.
 
 ## The key to your account
@@ -39,7 +42,7 @@ The server and the website run at the hosting company Railway. New versions and 
 
 ## Feedback, crash reports and treadmill reports
 
-Feedback you write is kept without your account. Crash reports are sent only if you allowed it in the settings, and hold nothing about you. If you help us with a new treadmill or strap, you see everything before it is sent. It is about the machine, and your name is in it only if you want to be thanked.
+Feedback you write is kept without your account. Crash reports are sent only if you allowed it in the settings, and hold nothing about you. If you help us with a new treadmill or strap, you see everything before it is sent. It is about the machine, and your name is in it only if you want to be thanked. If you go through the guided setup and send the result, we keep which steps worked and which did not. If you send it while signed in, it is linked to your account, so that credits and answers reach you. The description of your treadmill, without your name unless you asked to be thanked, is shared with other people who own the same model, also before we have approved it.
 
 ## Seeing it, taking it with you, deleting it
 

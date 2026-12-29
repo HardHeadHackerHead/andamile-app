@@ -3,53 +3,42 @@ title: run real and ancient places on your own treadmill
 about: A free Windows game that turns your treadmill into Rome in the year 320, the Great Wall and quiet Florida trails. Works without internet.
 script: run.js
 -->
-<section class="start" data-m="0" aria-labelledby="top">
+<section class="start" id="start" data-place="Start" aria-labelledby="top">
 <div class="film" data-film="film.mp4" data-size="{{filmsize}}">{{hero rome-colosseum-run}}</div>
 <div class="words"><h1 id="top">All roads lead to Rome. So does your treadmill.</h1>
-<p class="lead">{{name}} is a free game for Windows that turns a treadmill into real and ancient places.</p>
+<p class="lead">{{name}} is a free game for Windows that turns a treadmill into real and ancient places. It works without internet and without an account.</p>
 {{download}}</div>
-<p class="down" aria-hidden="true">3.64 miles to the finish</p>
 </section>
 
-<section class="mile" data-m="330" data-place="Appian Way" aria-labelledby="page"><div class="still">{{picture rome-appia 100vw}}</div>
-<div class="words"><h2 id="page">This page is a run</h2>
-<p class="lead">You are on the Appian Way, outside the walls of Rome, in the year 320. <span class="with">The orange line is the real route from the game. Every point around you was scanned in it.</span><span class="without">From here it goes through the city, mile by mile, as in the game.</span></p>
-<p><span class="with">Scroll, and you run. Stop, and you stand. </span>The finish is in the Circus Maximus.</p></div></section>
-
-<section class="mile" data-m="640" data-place="Porta Appia" aria-labelledby="treadmill"><div class="still">{{picture rome-gate 100vw}}</div>
-<div class="words"><h2 id="treadmill">It runs as fast as you do</h2>
-<p class="lead">There are three ways to tell the game your speed.</p>
+<section class="scene" id="treadmill" data-place="Porta Appia" aria-labelledby="how"><div class="still">{{picture rome-gate 100vw}}</div>
+<div class="words"><h2 id="how">It runs as fast as you do</h2>
 <dl class="ways">
-<div><dt>Your treadmill and the game talk to each other</dt><dd>The belt follows the hills and your workout, within limits that you set. Only for treadmills on which stopping has been tested by several owners.</dd></div>
-<div><dt>Your treadmill only tells its speed</dt><dd>You use its own buttons, and the game reads along. Every new model starts this way.</dd></div>
+<div><dt>Your treadmill and the game talk</dt><dd>The belt follows the hills and your workout, within limits that you set.</dd></div>
+<div><dt>Your treadmill only tells its speed</dt><dd>You use its own buttons, and the game reads along.</dd></div>
 <div><dt>Your treadmill says nothing</dt><dd>A small sensor on your shoe or on the belt does it, however old the treadmill is.</dd></div></dl>
 <p>So far the game has run on one treadmill, in the first way. <a href="treadmills.html">Look for yours, or help us add it</a>.</p></div></section>
 
-<section class="reveal" data-m="3520" data-place="Colosseum" data-shot="rome-colosseum" aria-labelledby="real"><div class="pin"><div class="shot">{{picture rome-colosseum-shot 100vw}}</div>
-<div class="words right"><h2 id="real">Measured first, then imagined</h2>
-<p>What still stands in Rome has its true place, size and direction. What is gone stands where archaeologists put it. Colours, houses and people are a careful guess. <a href="places.html#rome">What is real, place by place</a>.</p></div></div></section>
-
-<section class="turn" data-m="3700" data-place="Once around the Colosseum" aria-labelledby="whole"><div class="pin"><div class="words"><h2 id="whole">The whole way, true to scale</h2>
-<p>From the tombs in the south to the finish line. <span data-hint>Drag to turn the city.</span></p></div><div class="handle" data-turn></div></div></section>
-
-<div class="legs" data-m="3860" aria-label="Other places">
+<section class="bands" id="places" data-place="Places" aria-labelledby="also"><h2 id="also" class="hide">Other places</h2>
 {{legs}}
-</div>
+</section>
 
-<section class="mile" data-m="4085" data-place="Forum" aria-labelledby="with"><div class="still">{{picture rome-forum-run 100vw}}</div>
+<section class="reveal" id="colosseum" data-place="Colosseum" data-shot="rome-colosseum" aria-labelledby="real"><div class="pin"><div class="shot">{{picture rome-colosseum-shot 100vw}}</div>
+<div class="words right"><h2 id="real">Measured first, then imagined</h2>
+<p>What still stands in Rome has its true place, size and direction. Colours, houses and people are a careful guess. <a href="places.html#rome">What is real, place by place</a>.</p></div></div></section>
+
+<section class="scene city" id="together" data-place="Over the city" aria-labelledby="with"><div class="still">{{picture rome-forum-run 100vw}}</div><div class="handle" data-turn></div>
 <div class="words"><h2 id="with">Alone, or at the same time</h2>
-<div class="race" data-race hidden><p class="race-name"></p><p class="race-clock" role="timer" aria-live="off"></p><p class="race-when"></p></div>
-<p data-now hidden></p>
-<p>We are building runs with others: friends, a Saturday 5K in Rome, or people who happen to be on the same road. You decide who sees you. The start is only a clock: <a href="safety.html">nothing from the internet can move your belt</a>.</p>
-<p>You need none of it. The game works without internet and without an account, and what you have, you keep.</p></div></section>
+<div class="race" data-race><p class="race-name">Saturday 5K in Rome</p><p class="race-clock" role="timer" aria-live="off">Every week</p><p class="race-when">Beginning with the first test version.<span data-now></span></p></div>
+<p>We are building runs with friends, or with people who happen to be on the same road. You decide who sees you. The start is only a clock: <a href="safety.html">nothing from the internet can move your belt</a>.</p></div></section>
 
-<section class="mile" data-m="4900" data-place="Vicus Iugarius" aria-labelledby="need"><div class="still">{{picture rome-circus 100vw}}</div>
+<section class="bring" id="bring" data-place="Forum" aria-labelledby="need">{{picture rome-forum-run 100vw}}
 <div class="words"><h2 id="need">What you bring</h2>
 <ul class="plain"><li><strong>A treadmill.</strong> Walking counts as much as running.</li>
-<li><strong>A computer with Windows 10 or 11</strong> and a screen you can see while running.</li>
-<li><strong>A good graphics card, for now.</strong> The game was made on a GeForce GTX 1080 and has not been tried on weaker computers yet.</li>
+<li><strong>A computer with Windows 10 or 11</strong> and a good graphics card, for now. The game was made on a GeForce GTX 1080 and has not been tried on weaker computers yet.</li>
 <li><strong>If you like, a heart rate strap.</strong> What it measures stays on your computer.</li></ul>
 <p>Nothing is for sale. Miles earn credits, and credits buy shirts and shoes for your runner.</p></div></section>
 
-<section class="reveal finish" data-m="5780" data-place="Circus Maximus" data-shot="rome-finish" aria-labelledby="end"><div class="pin"><div class="shot">{{picture rome-finish-shot 100vw}}</div>
-<div class="words"><h2 id="end">The finish</h2><p class="lead" data-done>That was 3.64 miles for your thumb. Your legs can have them too.</p>{{download}}<p><a href="download.html">How to install it, and what Windows will say</a></p></div></div></section>
+<section class="reveal finish" id="finish" data-place="Circus Maximus" data-shot="rome-finish" aria-labelledby="end"><div class="pin"><div class="shot">{{picture rome-finish-shot 100vw}}</div>
+<div class="words"><h2 id="end">The finish</h2><p class="lead">That was 3.64 miles for your thumb. Your legs can have them too.</p>{{download}}<p><a href="download.html">How to install it, and what Windows will say</a></p></div></div></section>
+
+<nav class="stops" aria-label="Stops on this page"><a href="#treadmill">Treadmills</a><a href="#places">Places</a><a href="#colosseum">Colosseum</a><a class="last" href="#finish">Download</a></nav>
