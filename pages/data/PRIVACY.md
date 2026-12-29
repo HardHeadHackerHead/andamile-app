@@ -22,6 +22,7 @@ You can run without an account and without the internet. Then your runs, your he
 
 ## What others see
 
+- If you ask somebody to be friends: they see your name and your runner, also before they say yes. You see nothing of them until then but the code you typed.
 - While you run: your name, your runner, where on the route you are and how fast, but only the people you chose. It is never written down. The server remembers for a few hours who ran near whom, so that you can say thanks afterwards, and then forgets it.
 - On leaderboards and in event results: your name, your runner, your time and the day.
 - In a postcard that somebody else saves, your name stands only if you allowed it in the settings. Without that your runner may be in the picture, without a name.

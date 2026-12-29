@@ -1,4 +1,4 @@
-# Trailhead
+# Andamile
 
 Run real and ancient places on your own treadmill: Rome in the year 320, the Great Wall, trails in Florida. Free, for Windows, and it works without internet.
 
@@ -24,4 +24,4 @@ Run real and ancient places on your own treadmill: Rome in the year 320, the Gre
 
 ## Changing the website
 
-Edit `pages/`, then run `node build.mjs`. It builds `site/` and checks links, pictures and descriptions in a few seconds. The name of the game is in `name.json` and nowhere else. “Trailhead” is a working title and will change.
+Edit `pages/`, then run `node build.mjs`. It builds `site/` and checks links, pictures and descriptions in a few seconds. The name of the game is in `name.json` and nowhere else.

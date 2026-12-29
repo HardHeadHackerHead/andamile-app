@@ -5,7 +5,7 @@
 @font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
 /* Night, and one light: the orange of the game. */
-:root{--pine:#0b1f1b;--deep:#050f0d;--pine2:#17352f;--chalk:#f4f1e8;--mist:#a9bab2;--orange:#ff8a34;
+:root{--pine:#0b1f1b;--deep:#050f0d;--pine2:#17352f;--chalk:#f4f1e8;--mist:#a9bab2;--orange:#f28a3c;
  --page:#050f0d;--ink:#f4f1e8;--soft:#a3b5ad;--link:#ffb27a;--line:#1f3a34;--box:#0b1f1b;--land:#17352f;--way:#ff8a34;
  --side:max(clamp(20px,5vw,72px),calc((100vw - 1320px)/2));color-scheme:dark}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -25,12 +25,12 @@ img,video{display:block;width:100%;height:auto}
 /* top and bottom */
 .top{background:var(--pine);color:var(--chalk);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 32px;padding:10px var(--side)}
 .top a{color:inherit;text-decoration:none;font:600 21px/1 "Barlow Condensed",Narrow,sans-serif;padding:12px 0;display:inline-flex;align-items:center}
-.top .brand{font-size:27px;gap:8px;color:var(--orange)}.peak{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
+.top .brand{font-size:27px;color:var(--chalk);position:relative}.logo{display:block;height:36px;width:auto}@media (min-width:1500px){.logo{height:40px}}
 .top nav{display:flex;flex-wrap:wrap;gap:0 26px}.top nav a{border-block:3px solid transparent}.top nav a:hover{border-bottom-color:var(--pine2)}.top nav a[aria-current]{border-bottom-color:var(--orange)}
 footer{background:var(--pine);color:var(--mist);font-size:17px;padding-block:44px}footer a{color:var(--chalk)}footer nav{display:flex;flex-wrap:wrap;gap:6px 28px;margin-bottom:22px;font-size:19px}footer p{max-width:46em}
 /* start: the page is a run. The city of points is drawn on one canvas behind everything. Heights are the same with and without it, and never depend on the address bar of a phone (lvh) */
 .page-index{--bar:64px;--full:100vh;--low:0px}@supports (height:100lvh){.page-index{--full:100lvh;--low:calc(100lvh - 100svh)}}
-.page-index .top{position:absolute;inset:0 0 auto;z-index:5;background:none}.page-index main{position:relative;z-index:1}.page-index footer{position:relative;z-index:1;padding-bottom:calc(var(--bar) + 44px)}.hide{position:absolute;opacity:0;pointer-events:none}
+.page-index .top{position:absolute;inset:0 0 auto;z-index:5;background:none}.page-index main{position:relative;z-index:1}.page-index footer{position:relative;z-index:1;padding-bottom:calc(var(--bar) + 44px)}
 #world{position:fixed;inset:0 0 auto;width:100%;height:var(--full);display:block;background:var(--deep)}
 .start,.scene,.bring,.pin{position:relative;min-height:var(--full);overflow:hidden;display:flex}.words h2{font-size:clamp(42px,5vw,80px);line-height:.95;letter-spacing:-.008em}.words>*+*{margin-top:18px}
 .start{align-items:flex-end;background:var(--deep)}.film{position:absolute;inset:0}.film :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:38% 50%}.film video{opacity:0;transition:opacity .8s}.film video.on{opacity:1}
@@ -99,7 +99,7 @@ main>.title:has(.head-pic){position:relative;z-index:0;display:flex;flex-directi
 .credits{list-style:none;padding:0;columns:2;column-gap:48px;font-size:16px;line-height:1.4;max-width:none!important}.credits li{break-inside:avoid;padding:9px 0}.credits span{display:block;font-weight:600}.wrap>.credits+h2{margin-top:48px}
 .coming{list-style:none;padding:0}.coming{max-width:none!important}.coming li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr) minmax(0,3fr);gap:4px 28px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line)}.coming h3{font-size:32px}.coming p{margin:0}
 .blue div{background:#0063b1;color:#fff;padding:30px 28px 24px;font:400 16px/1.5 "Segoe UI",sans-serif;display:grid;gap:14px}.blue b{font-size:25px;font-weight:400}.blue div p{margin:0}.blue span{justify-self:end;border:2px solid #fff;padding:5px 26px}.blue figcaption{font-size:16px;color:var(--soft);margin-top:10px}
-@media (max-width:760px){body{font-size:18px}.top{padding-block:6px 4px}.top a{font-size:17px;padding:10px 0}.top .brand{font-size:24px;width:100%}.top nav{gap:0 10px;width:100%;justify-content:space-between}
+@media (max-width:760px){body{font-size:18px}.top{padding-block:6px 4px}.top a{font-size:17px;padding:10px 0}.top .brand{width:100%}.logo{height:32px}.top nav{gap:0 10px;width:100%;justify-content:space-between}
  .names,.tried li{grid-template-columns:1fr}.names div:first-child ul{columns:1}.duo,.feature,.feature.other{grid-template-columns:1fr}.feature.other figure{order:0}.pair,.truth,.strip,.doors{grid-template-columns:1fr}.cover img,.wide-picture img{height:auto;aspect-ratio:4/3}
  .ways div{grid-template-columns:1fr}.strip.n3 figure:first-child img{aspect-ratio:16/9}.strip figcaption{padding-left:var(--side)}.credits{columns:1}
  thead{position:absolute;clip-path:inset(50%)}tr{display:block;padding:11px 0;border-bottom:1px solid var(--line);font-size:17px;line-height:1.4}tr th{grid-column:1/-1}th,td{display:block;padding:0;border:0}td{color:var(--soft)}.step{color:var(--ink)}}
@@ -110,3 +110,5 @@ main>.title:has(.head-pic){position:relative;z-index:0;display:flex;flex-directi
 :root:not(.run) .watch :is(.pace,.up){display:none}
 /* a picture of the whole screen shows the whole screen */
 :is(.big,.wide-picture,.cover) img[src*="screen-"]{height:auto;min-height:0;max-height:none;aspect-ratio:16/9}
+
+.hide{position:absolute;opacity:0;pointer-events:none}
