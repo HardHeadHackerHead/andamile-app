@@ -1,0 +1,6 @@
+[
+ { "id": "seventies", "name": "Track club ’79", "look": { "body": "a", "hair": "medium", "build": 0.35, "shirt": "shirt-seventy-nine", "shorts": "shorts-retro", "shoes": "shoes-retro", "cap": "band-stripe", "socks": "socks-tube", "wrist": "sweat-stripe" } },
+ { "id": "night", "name": "Night runner", "look": { "body": "b", "hair": "bun", "build": 0.8, "skin": "#8a5a3c", "hairColor": "#1c1410", "shirt": "shirt-night", "shorts": "tights-line", "shoes": "shoes-race", "wrist": "watch-sport" } },
+ { "id": "rome", "name": "Citizen of Rome", "look": { "body": "a", "hair": "short", "build": 0.5, "skin": "#5f3d28", "hairColor": "#120d0a", "shirt": "shirt-rome", "shorts": "shorts-black", "shoes": "shoes-gold", "special": "laurel-wreath" } },
+ { "id": "sunset", "name": "Last light", "look": { "body": "b", "hair": "ponytail", "build": 1.5, "skin": "#e3b594", "hairColor": "#6a3b1e", "shirt": "shirt-first-light", "shorts": "tights-dusk", "shoes": "shoes-daily", "cap": "visor-sunset" } }
+]

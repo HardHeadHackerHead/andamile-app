@@ -1,5 +1,25 @@
 [
-  { "date": "2026-12-28", "title": "Rome, rebuilt", "text": "The second version of ancient Rome is running: true to scale, with two routes that both finish in the Circus Maximus.", "picture": "rome-gate" },
-  { "date": "2026-12-28", "title": "From one computer to yours", "text": "Until now the game has only run on the computer it was made on. Work on an installer has begun, and on everything around it: other treadmills, running with others, and this website." },
-  { "date": "2026-12-28", "title": "The Great Wall", "text": "Four miles along the wall at Jinshanling, on the real line of the wall and with the real mountains around it.", "picture": "greatwall-ruin" }
+ {
+  "date": "2026-12-28",
+  "title": "Company on the road",
+  "text": "Other runners can now appear beside you, with their own look and their own pace. We try it with made-up runners first. Real ones come next.",
+  "picture": "greatwall-together"
+ },
+ {
+  "date": "2026-12-28",
+  "title": "Rome, rebuilt",
+  "text": "The second version of ancient Rome is running: true to scale, with two routes that both finish in the Circus Maximus.",
+  "picture": "rome-gate"
+ },
+ {
+  "date": "2026-12-28",
+  "title": "From one computer to yours",
+  "text": "Until now the game has only run on the computer it was made on. Work on an installer has begun, and on everything around it: other treadmills, running with others, and this website."
+ },
+ {
+  "date": "2026-12-28",
+  "title": "The Great Wall",
+  "text": "Four miles along the wall at Jinshanling, on the real line of the wall and with the real mountains around it.",
+  "picture": "greatwall-ruin"
+ }
 ]

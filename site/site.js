@@ -43,8 +43,8 @@
   // Search in the device list.
   const find = $('#find');
   if (find) {
-    const rows = all('#devices tbody tr:not(.kind)'); $('.find').hidden = false; $('.find').onsubmit = (e) => e.preventDefault();
-    const look = () => { const want = find.value.toLowerCase().split(/\s+/).filter(Boolean); let n = 0; for (const r of rows) { r.hidden = !want.every((w) => r.textContent.toLowerCase().includes(w)); n += !r.hidden; } $('#found').textContent = want.length ? (n === 1 ? '1 device' : `${n} devices`) : ''; $('#none').hidden = n > 0; for (const h of all('#devices .kind')) { let e = h.nextElementSibling, any = false; while (e && !e.classList.contains('kind')) { any ||= !e.hidden; e = e.nextElementSibling; } h.hidden = !any; } };
+    const rows = all('[data-device]'), groups = all('[data-kind]'); $('.find').hidden = false; $('.find').onsubmit = (e) => e.preventDefault();
+    const look = () => { const want = find.value.toLowerCase().split(/\s+/).filter(Boolean); let n = 0; for (const r of rows) { r.hidden = !want.every((w) => r.textContent.toLowerCase().includes(w)); n += !r.hidden; } for (const g of groups) g.hidden = !g.querySelector('li:not([hidden])'); $('.yet').hidden = $('.yet + p').hidden = groups.every((g) => g.hidden); $('#found').textContent = want.length ? (n === 1 ? '1 device' : `${n} devices`) : ''; $('#none').hidden = n > 0; };
     find.oninput = look; look();
   }
 })();
